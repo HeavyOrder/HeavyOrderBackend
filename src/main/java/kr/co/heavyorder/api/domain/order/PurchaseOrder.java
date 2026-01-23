@@ -1,7 +1,8 @@
-package kr.co.heavyorder.api.domain;
+package kr.co.heavyorder.api.domain.order;
 
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
+import kr.co.heavyorder.api.domain.member.RepairShop;
 import kr.co.heavyorder.api.domain.member.SupplierCompany;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -13,30 +14,33 @@ import java.math.BigDecimal;
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@Table(name = "products")
-public class Product extends BaseTimeEntity {
+@Table(name = "purchase_orders")
+public class PurchaseOrder extends BaseTimeEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "product_id")
+    @Column(name = "order_id")
     private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "shop_id", nullable = false)
+    private RepairShop buyer;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "supplier_id", nullable = false)
     private SupplierCompany supplier;
 
     @Column(nullable = false)
-    private String name;
-
-    private String description;
+    private BigDecimal totalAmount;
 
     @Column(nullable = false)
-    private BigDecimal price;
+    @Enumerated(EnumType.STRING)
+    private OrderStatus orderStatus;
 
     @Builder
-    public Product(SupplierCompany supplier, String name, String description, BigDecimal price) {
+    public PurchaseOrder(RepairShop buyer, SupplierCompany supplier, BigDecimal totalAmount, OrderStatus orderStatus) {
+        this.buyer = buyer;
         this.supplier = supplier;
-        this.name = name;
-        this.description = description;
-        this.price = price;
+        this.totalAmount = totalAmount;
+        this.orderStatus = orderStatus;
     }
 }
