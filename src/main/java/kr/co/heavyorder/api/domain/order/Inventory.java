@@ -1,4 +1,4 @@
-package kr.co.heavyorder.api.domain;
+package kr.co.heavyorder.api.domain.order;
 
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
@@ -37,10 +37,10 @@ public class Inventory extends BaseTimeEntity {
     private Long safetyQuantity;
 
     @Builder
-    public Inventory(RepairShop repairShop, Product product, Long quantity, Long safety_quantity) {
+    public Inventory(RepairShop repairShop, Product product, Long quantity, Long safetyQuantity) {
         this.repairShop = repairShop;
         this.product = product;
         this.quantity = quantity;
-        this.safetyQuantity = safety_quantity;
+        this.safetyQuantity = safetyQuantity;
     }
 }
