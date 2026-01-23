@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "inventories",
     uniqueConstraints = @UniqueConstraint(
             name = "uk_shop_product",
-            columnNames = {"shop_id, product_id"}
+            columnNames = {"shop_id", "product_id"}
     )
 )
 public class Inventory extends BaseTimeEntity {
@@ -34,13 +34,13 @@ public class Inventory extends BaseTimeEntity {
     @Column(nullable = false)
     private Long quantity;
 
-    private Long safety_quantity;
+    private Long safetyQuantity;
 
     @Builder
     public Inventory(RepairShop repairShop, Product product, Long quantity, Long safety_quantity) {
         this.repairShop = repairShop;
         this.product = product;
         this.quantity = quantity;
-        this.safety_quantity = safety_quantity;
+        this.safetyQuantity = safety_quantity;
     }
 }

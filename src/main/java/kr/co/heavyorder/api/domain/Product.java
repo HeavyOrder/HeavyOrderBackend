@@ -8,6 +8,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -19,7 +21,7 @@ public class Product extends BaseTimeEntity {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "supplier_id")
+    @JoinColumn(name = "supplier_id", nullable = false)
     private SupplierCompany supplier;
 
     @Column(nullable = false)
@@ -28,10 +30,10 @@ public class Product extends BaseTimeEntity {
     private String description;
 
     @Column(nullable = false)
-    private int price;
+    private BigDecimal price;
 
     @Builder
-    public Product(SupplierCompany supplier, String name, String description, int price) {
+    public Product(SupplierCompany supplier, String name, String description, BigDecimal price) {
         this.supplier = supplier;
         this.name = name;
         this.description = description;
