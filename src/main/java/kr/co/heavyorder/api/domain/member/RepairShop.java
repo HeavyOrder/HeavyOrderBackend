@@ -1,8 +1,7 @@
-package kr.co.heavyorder.api.domain;
+package kr.co.heavyorder.api.domain.member;
 
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
-import kr.co.heavyorder.api.domain.member.Member;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
