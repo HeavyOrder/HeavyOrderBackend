@@ -1,0 +1,32 @@
+package kr.co.heavyorder.api.domain.member;
+
+import jakarta.persistence.*;
+import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Table(name = "supplier_companies")
+public class SupplierCompany extends BaseTimeEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "supplier_id")
+    private Long id;
+
+    @OneToOne
+    @JoinColumn(name = "member_id", nullable = false, unique = true)
+    private Member member;
+
+    @Column(name = "company_name", nullable = false)
+    private String companyName;
+
+    @Builder
+    public SupplierCompany(Member member, String companyName) {
+        this.member = member;
+        this.companyName = companyName;
+    }
+}
