@@ -17,7 +17,7 @@ public class SupplierCompany extends BaseTimeEntity {
     @Column(name = "supplier_id")
     private Long id;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "member_id", nullable = false, unique = true)
     private Member member;
 
