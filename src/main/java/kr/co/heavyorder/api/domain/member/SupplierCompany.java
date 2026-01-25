@@ -21,7 +21,7 @@ public class SupplierCompany extends BaseTimeEntity {
     @JoinColumn(name = "member_id", nullable = false, unique = true)
     private Member member;
 
-    @Column(name = "company_name", nullable = false)
+    @Column(name = "company_name", nullable = false, unique = true)
     private String companyName;
 
     @Column(nullable = false, unique = true)
