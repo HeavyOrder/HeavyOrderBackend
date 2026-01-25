@@ -24,9 +24,13 @@ public class SupplierCompany extends BaseTimeEntity {
     @Column(name = "company_name", nullable = false)
     private String companyName;
 
+    @Column(nullable = false, unique = true)
+    private String businessNumber;
+
     @Builder
-    public SupplierCompany(Member member, String companyName) {
+    public SupplierCompany(Member member, String companyName, String businessNumber) {
         this.member = member;
         this.companyName = companyName;
+        this.businessNumber = businessNumber;
     }
 }

@@ -3,10 +3,7 @@ package kr.co.heavyorder.api.domain.member;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
-import lombok.AccessLevel;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Entity
 @Getter
@@ -14,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "members")
 public class Member extends BaseTimeEntity {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "member_id")
     private Long id;
 

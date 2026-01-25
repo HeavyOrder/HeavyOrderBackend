@@ -2,6 +2,7 @@ package kr.co.heavyorder.api.domain.order;
 
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
+import kr.co.heavyorder.api.domain.product.Product;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
@@ -28,13 +29,13 @@ public class PurchaseOrderItem extends BaseTimeEntity {
     private Product product;
 
     @Column(nullable = false)
-    private int quantity;
+    private Long quantity;
 
     @Column(nullable = false)
     private BigDecimal unitPriceSnapshot;
 
     @Builder
-    public PurchaseOrderItem(PurchaseOrder purchaseOrder, Product product, int quantity, BigDecimal unitPriceSnapshot) {
+    public PurchaseOrderItem(PurchaseOrder purchaseOrder, Product product, Long quantity, BigDecimal unitPriceSnapshot) {
         this.purchaseOrder = purchaseOrder;
         this.product = product;
         this.quantity = quantity;

@@ -1,4 +1,4 @@
-package kr.co.heavyorder.api.domain.order;
+package kr.co.heavyorder.api.domain.product;
 
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
