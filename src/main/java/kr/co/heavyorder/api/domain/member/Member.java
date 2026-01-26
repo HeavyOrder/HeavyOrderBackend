@@ -26,10 +26,24 @@ public class Member extends BaseTimeEntity {
     @Column(nullable = false)
     private RoleType role;
 
+    @Column(nullable = false)
+    private String phoneNumber;
+
+    private String businessName;
+
+    @Column(unique = true)
+    private String businessNumber;
+
+    private String address;
+
     @Builder
-    public Member(String email, String password, RoleType role) {
+    public Member(String email, String password, RoleType role, String phoneNumber, String businessName, String businessNumber, String address) {
         this.email = email;
         this.password = password;
         this.role = role;
+        this.phoneNumber = phoneNumber;
+        this.businessName = businessName;
+        this.businessNumber = businessNumber;
+        this.address = address;
     }
 }

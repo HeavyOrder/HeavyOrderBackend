@@ -2,6 +2,7 @@ package kr.co.heavyorder.api.domain.inventory;
 
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
+import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.RepairShop;
 import kr.co.heavyorder.api.domain.product.Product;
 import lombok.AccessLevel;
@@ -26,7 +27,7 @@ public class Inventory extends BaseTimeEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "shop_id", nullable = false)
-    private RepairShop repairShop;
+    private Member repairShop;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id", nullable = false)
@@ -38,7 +39,7 @@ public class Inventory extends BaseTimeEntity {
     private Long safetyQuantity;
 
     @Builder
-    public Inventory(RepairShop repairShop, Product product, Long quantity, Long safetyQuantity) {
+    public Inventory(Member repairShop, Product product, Long quantity, Long safetyQuantity) {
         this.repairShop = repairShop;
         this.product = product;
         this.quantity = quantity;

@@ -2,6 +2,7 @@ package kr.co.heavyorder.api.domain.order;
 
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
+import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.RepairShop;
 import kr.co.heavyorder.api.domain.member.SupplierCompany;
 import lombok.AccessLevel;
@@ -25,11 +26,11 @@ public class PurchaseOrder extends BaseTimeEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "shop_id", nullable = false)
-    private RepairShop buyer;
+    private Member buyer;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "supplier_id", nullable = false)
-    private SupplierCompany supplier;
+    private Member supplier;
 
     @OneToMany(mappedBy = "purchaseOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     List<PurchaseOrderItem> items = new ArrayList<>();
@@ -42,7 +43,7 @@ public class PurchaseOrder extends BaseTimeEntity {
     private OrderStatus orderStatus;
 
     @Builder
-    public PurchaseOrder(RepairShop buyer, SupplierCompany supplier, BigDecimal totalAmount, OrderStatus orderStatus) {
+    public PurchaseOrder(Member buyer, Member supplier, BigDecimal totalAmount, OrderStatus orderStatus) {
         this.buyer = buyer;
         this.supplier = supplier;
         this.totalAmount = totalAmount;
