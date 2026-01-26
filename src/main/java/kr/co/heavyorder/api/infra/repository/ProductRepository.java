@@ -1,4 +1,4 @@
-package kr.co.heavyorder.api.web.repository;
+package kr.co.heavyorder.api.infra.repository;
 
 import kr.co.heavyorder.api.domain.product.Product;
 import org.springframework.data.jpa.repository.JpaRepository;

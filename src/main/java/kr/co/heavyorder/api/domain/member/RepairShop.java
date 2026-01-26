@@ -7,7 +7,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-@Entity
+//@Entity
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 @Table(name = "repair_shops")
@@ -29,12 +29,11 @@ public class RepairShop extends BaseTimeEntity {
 
     private String address;
 
-    private String tel;
-
     @Builder
-    public RepairShop(Member member, String businessName, String businessNumber) {
+    public RepairShop(Member member, String businessName, String businessNumber, String address) {
         this.member = member;
         this.businessName = businessName;
         this.businessNumber = businessNumber;
+        this.address = address;
     }
 }

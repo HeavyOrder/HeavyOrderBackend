@@ -2,6 +2,7 @@ package kr.co.heavyorder.api.domain.product;
 
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
+import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.SupplierCompany;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -22,7 +23,7 @@ public class Product extends BaseTimeEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "supplier_id", nullable = false)
-    private SupplierCompany supplier;
+    private Member supplier;
 
     @Column(nullable = false)
     private String name;
@@ -33,7 +34,7 @@ public class Product extends BaseTimeEntity {
     private BigDecimal price;
 
     @Builder
-    public Product(SupplierCompany supplier, String name, String description, BigDecimal price) {
+    public Product(Member supplier, String name, String description, BigDecimal price) {
         this.supplier = supplier;
         this.name = name;
         this.description = description;
