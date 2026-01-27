@@ -2,6 +2,8 @@ package kr.co.heavyorder.api.application;
 
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.RoleType;
+import kr.co.heavyorder.api.exception.DuplicateEmailException;
+import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.infra.repository.MemberRepository;
 import kr.co.heavyorder.api.web.dto.*;
 import lombok.RequiredArgsConstructor;
@@ -17,25 +19,19 @@ public class MemberService {
     private final MemberRepository memberRepository;
 
     public Member signUpMachineDriver(MachineDriverDTO driver) {
-        if (checkExistEmail(driver)) {
-            return null;
-        }
+        checkExistEmail(driver);
         Member member = new Member(driver.getEmail(), driver.getPassword(), RoleType.DRIVER, driver.getPhoneNumber(), null, null, null);
         return memberRepository.save(member);
     }
 
     public Member signUpRepairShop(RepairShopDTO repairShop) {
-        if (checkExistEmail(repairShop)) {
-            return null;
-        }
+        checkExistEmail(repairShop);
         Member member = new Member(repairShop.getEmail(), repairShop.getPassword(), RoleType.REPAIR_SHOP, repairShop.getPhoneNumber(), repairShop.getBusinessName(), repairShop.getBusinessNumber(), repairShop.getAddress());
         return memberRepository.save(member);
     }
 
     public Member signUpSupplierCompany(SupplierCompanyDTO supplierCompany) {
-        if (checkExistEmail(supplierCompany)) {
-            return null;
-        }
+        checkExistEmail(supplierCompany);
         Member member = new Member(supplierCompany.getEmail(), supplierCompany.getPassword(), RoleType.SUPPLIER, supplierCompany.getPhoneNumber(), supplierCompany.getBusinessName(), supplierCompany.getBusinessNumber(), supplierCompany.getAddress());
         return memberRepository.save(member);
     }
@@ -44,17 +40,16 @@ public class MemberService {
     public Member login(LoginDTO loginDTO) {
         Member member = memberRepository.findByEmail(loginDTO.getEmail()).orElse(null);
         // email 검증
-        if (member == null) {
-            return null;
+        if (member == null || !loginDTO.getPassword().equals(member.getPassword())) {
+            throw new UnauthorizedException("이메일이나 비밀번호가 올바르지 않습니다.");
         }
-        // password 검증
-        if (loginDTO.getPassword().equals(member.getPassword())) {
-            return member;
-        }
-        return null;
+        return member;
     }
 
     private boolean checkExistEmail(MemberDTO dto) {
-        return memberRepository.existsByEmail(dto.getEmail());
+        if (memberRepository.existsByEmail(dto.getEmail())) {
+            throw new DuplicateEmailException("이미 존재하는 이메일입니다.");
+        }
+        return true;
     }
 }

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>400 - 잘못된 요청 | HeavyOrder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-gear {
+            position: absolute;
+            opacity: 0.03;
+            animation: rotate 20s linear infinite;
+        }
+
+        .bg-gear-1 {
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+        }
+
+        .bg-gear-2 {
+            bottom: -150px;
+            right: -150px;
+            width: 500px;
+            height: 500px;
+            animation-direction: reverse;
+            animation-duration: 25s;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .error-icon {
+            margin-bottom: 30px;
+        }
+
+        .error-icon svg {
+            width: 180px;
+            height: 180px;
+            filter: drop-shadow(0 10px 30px rgba(230, 126, 34, 0.3));
+        }
+
+        .error-code {
+            font-size: 120px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 50%, #a04000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .error-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .error-message {
+            font-size: 16px;
+            color: #a0a0b0;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 126, 34, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .footer-text {
+            margin-top: 60px;
+            font-size: 14px;
+            color: #606070;
+        }
+
+        .footer-text span {
+            color: #f39c12;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .error-code {
+                font-size: 80px;
+            }
+            .error-title {
+                font-size: 22px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <svg class="bg-gear bg-gear-1" viewBox="0 0 100 100">
+        <path fill="#e67e22" d="M50 10 L53 10 L55 3 L60 3 L62 10 L65 11 L70 5 L74 8 L71 15 L73 18 L80 17 L82 22 L75 26 L75 30 L83 32 L83 37 L75 40 L74 44 L80 50 L77 54 L70 50 L66 52 L68 60 L63 62 L58 55 L54 55 L52 63 L47 63 L45 55 L41 55 L36 62 L32 60 L34 52 L30 50 L23 54 L20 50 L26 44 L25 40 L17 37 L17 32 L25 30 L25 26 L18 22 L20 17 L27 18 L29 15 L26 8 L30 5 L35 11 L38 10 L40 3 L45 3 L47 10 Z M50 35 A15 15 0 1 0 50 65 A15 15 0 1 0 50 35"/>
+    </svg>
+    <svg class="bg-gear bg-gear-2" viewBox="0 0 100 100">
+        <path fill="#e67e22" d="M50 10 L53 10 L55 3 L60 3 L62 10 L65 11 L70 5 L74 8 L71 15 L73 18 L80 17 L82 22 L75 26 L75 30 L83 32 L83 37 L75 40 L74 44 L80 50 L77 54 L70 50 L66 52 L68 60 L63 62 L58 55 L54 55 L52 63 L47 63 L45 55 L41 55 L36 62 L32 60 L34 52 L30 50 L23 54 L20 50 L26 44 L25 40 L17 37 L17 32 L25 30 L25 26 L18 22 L20 17 L27 18 L29 15 L26 8 L30 5 L35 11 L38 10 L40 3 L45 3 L47 10 Z M50 35 A15 15 0 1 0 50 65 A15 15 0 1 0 50 35"/>
+    </svg>
+
+    <div class="container">
+        <div class="error-icon">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- 경고 삼각형 + 렌치 -->
+                <path d="M100 30 L170 150 L30 150 Z" stroke="#e67e22" stroke-width="8" fill="none" stroke-linejoin="round"/>
+                <line x1="100" y1="70" x2="100" y2="110" stroke="#e67e22" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="100" cy="130" r="7" fill="#e67e22"/>
+            </svg>
+        </div>
+
+        <div class="error-code">400</div>
+        <h1 class="error-title">잘못된 요청입니다</h1>
+        <p class="error-message">
+            요청 형식이 올바르지 않아 처리할 수 없습니다.<br>
+            입력 내용을 확인하시고 다시 시도해 주세요.
+        </p>
+
+        <div class="btn-group">
+            <button onclick="history.back()" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                이전 페이지
+            </button>
+            <a href="/" class="btn btn-secondary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                홈으로 이동
+            </a>
+        </div>
+
+        <p class="footer-text">
+            <span>HeavyOrder</span> - 중장비 부품 발주 시스템
+        </p>
+    </div>
+</body>
+</html>

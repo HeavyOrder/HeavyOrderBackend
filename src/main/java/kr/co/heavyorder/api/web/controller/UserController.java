@@ -3,6 +3,7 @@ package kr.co.heavyorder.api.web.controller;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import kr.co.heavyorder.api.domain.member.Member;
+import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.web.SessionConst;
 import kr.co.heavyorder.api.web.dto.ApiResponse;
 import kr.co.heavyorder.api.web.dto.MemberResponseDTO;
@@ -17,11 +18,11 @@ public class UserController {
     public ApiResponse<MemberResponseDTO> myInfo(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null) {
-            throw new RuntimeException("로그인이 필요합니다.");
+            throw new UnauthorizedException();
         }
         Member member = (Member) session.getAttribute(SessionConst.LOGIN_MEMBER);
         if (member == null) {
-            throw new RuntimeException("로그인이 필요합니다.");
+            throw new UnauthorizedException();
         }
         MemberResponseDTO memberResponse = MemberResponseDTO.from(member);
         return ApiResponse.success(memberResponse);

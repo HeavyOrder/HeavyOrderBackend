@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오류 발생 | HeavyOrder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-gear {
+            position: absolute;
+            opacity: 0.03;
+            animation: rotate 20s linear infinite;
+        }
+
+        .bg-gear-1 {
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+        }
+
+        .bg-gear-2 {
+            bottom: -150px;
+            right: -150px;
+            width: 500px;
+            height: 500px;
+            animation-direction: reverse;
+            animation-duration: 25s;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .error-icon {
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .error-icon svg {
+            width: 180px;
+            height: 180px;
+            filter: drop-shadow(0 10px 30px rgba(149, 165, 166, 0.3));
+        }
+
+        .error-title {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 50%, #6c7a7d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .error-subtitle {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .error-message {
+            font-size: 16px;
+            color: #a0a0b0;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: #1a1a2e;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .footer-text {
+            margin-top: 60px;
+            font-size: 14px;
+            color: #606070;
+        }
+
+        .footer-text span {
+            color: #f39c12;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .error-title {
+                font-size: 28px;
+            }
+            .error-subtitle {
+                font-size: 18px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <svg class="bg-gear bg-gear-1" viewBox="0 0 100 100">
+        <path fill="#95a5a6" d="M50 10 L53 10 L55 3 L60 3 L62 10 L65 11 L70 5 L74 8 L71 15 L73 18 L80 17 L82 22 L75 26 L75 30 L83 32 L83 37 L75 40 L74 44 L80 50 L77 54 L70 50 L66 52 L68 60 L63 62 L58 55 L54 55 L52 63 L47 63 L45 55 L41 55 L36 62 L32 60 L34 52 L30 50 L23 54 L20 50 L26 44 L25 40 L17 37 L17 32 L25 30 L25 26 L18 22 L20 17 L27 18 L29 15 L26 8 L30 5 L35 11 L38 10 L40 3 L45 3 L47 10 Z M50 35 A15 15 0 1 0 50 65 A15 15 0 1 0 50 35"/>
+    </svg>
+    <svg class="bg-gear bg-gear-2" viewBox="0 0 100 100">
+        <path fill="#95a5a6" d="M50 10 L53 10 L55 3 L60 3 L62 10 L65 11 L70 5 L74 8 L71 15 L73 18 L80 17 L82 22 L75 26 L75 30 L83 32 L83 37 L75 40 L74 44 L80 50 L77 54 L70 50 L66 52 L68 60 L63 62 L58 55 L54 55 L52 63 L47 63 L45 55 L41 55 L36 62 L32 60 L34 52 L30 50 L23 54 L20 50 L26 44 L25 40 L17 37 L17 32 L25 30 L25 26 L18 22 L20 17 L27 18 L29 15 L26 8 L30 5 L35 11 L38 10 L40 3 L45 3 L47 10 Z M50 35 A15 15 0 1 0 50 65 A15 15 0 1 0 50 35"/>
+    </svg>
+
+    <div class="container">
+        <div class="error-icon">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- 정비 중인 기어 + 렌치 -->
+                <circle cx="100" cy="100" r="45" stroke="#95a5a6" stroke-width="8" fill="none"/>
+                <!-- 기어 이빨들 -->
+                <rect x="95" y="45" width="10" height="20" fill="#95a5a6"/>
+                <rect x="95" y="135" width="10" height="20" fill="#95a5a6"/>
+                <rect x="45" y="95" width="20" height="10" fill="#95a5a6"/>
+                <rect x="135" y="95" width="20" height="10" fill="#95a5a6"/>
+                <rect x="58" y="58" width="10" height="20" fill="#95a5a6" transform="rotate(-45 63 68)"/>
+                <rect x="132" y="58" width="10" height="20" fill="#95a5a6" transform="rotate(45 137 68)"/>
+                <rect x="58" y="122" width="10" height="20" fill="#95a5a6" transform="rotate(45 63 132)"/>
+                <rect x="132" y="122" width="10" height="20" fill="#95a5a6" transform="rotate(-45 137 132)"/>
+                <!-- 중앙 원 -->
+                <circle cx="100" cy="100" r="18" fill="#95a5a6"/>
+                <!-- 렌치 -->
+                <path d="M145 145 L175 175 M175 175 L182 168 L158 144 M175 175 L168 182 L144 158"
+                      stroke="#f39c12" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <h1 class="error-title">시스템 점검 중</h1>
+        <h2 class="error-subtitle">예기치 않은 오류가 발생했습니다</h2>
+        <p class="error-message">
+            요청을 처리하는 중 문제가 발생했습니다.<br>
+            잠시 후 다시 시도해 주시거나, 문제가 지속되면 관리자에게 문의해 주세요.
+        </p>
+
+        <div class="btn-group">
+            <a href="/" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                홈으로 이동
+            </a>
+            <button onclick="location.reload()" class="btn btn-secondary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                </svg>
+                다시 시도
+            </button>
+        </div>
+
+        <p class="footer-text">
+            <span>HeavyOrder</span> - 중장비 부품 발주 시스템
+        </p>
+    </div>
+</body>
+</html>
