@@ -34,9 +34,12 @@ public class PurchaseOrderItem extends BaseTimeEntity {
     @Column(nullable = false)
     private BigDecimal unitPriceSnapshot;
 
-    @Builder
-    public PurchaseOrderItem(PurchaseOrder purchaseOrder, Product product, Long quantity, BigDecimal unitPriceSnapshot) {
+    public void setPurchaseOrder(PurchaseOrder purchaseOrder) {
         this.purchaseOrder = purchaseOrder;
+    }
+
+    @Builder
+    public PurchaseOrderItem(Product product, Long quantity, BigDecimal unitPriceSnapshot) {
         this.product = product;
         this.quantity = quantity;
         this.unitPriceSnapshot = unitPriceSnapshot;

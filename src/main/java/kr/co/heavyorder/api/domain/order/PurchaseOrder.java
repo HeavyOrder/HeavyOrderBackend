@@ -28,10 +28,6 @@ public class PurchaseOrder extends BaseTimeEntity {
     @JoinColumn(name = "shop_id", nullable = false)
     private Member buyer;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "supplier_id", nullable = false)
-    private Member supplier;
-
     @OneToMany(mappedBy = "purchaseOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     List<PurchaseOrderItem> items = new ArrayList<>();
 
@@ -42,11 +38,18 @@ public class PurchaseOrder extends BaseTimeEntity {
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus;
 
+    @Column(nullable = false)
+    private String address;
+
     @Builder
-    public PurchaseOrder(Member buyer, Member supplier, BigDecimal totalAmount, OrderStatus orderStatus) {
+    public PurchaseOrder(Member buyer, BigDecimal totalAmount, OrderStatus orderStatus) {
         this.buyer = buyer;
-        this.supplier = supplier;
         this.totalAmount = totalAmount;
         this.orderStatus = orderStatus;
+    }
+
+    public void addOrderItem(PurchaseOrderItem item) {
+        items.add(item);
+        item.setPurchaseOrder(this);
     }
 }
