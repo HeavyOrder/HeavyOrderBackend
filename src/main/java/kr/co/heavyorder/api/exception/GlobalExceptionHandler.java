@@ -18,4 +18,9 @@ public class GlobalExceptionHandler {
     public ApiResponse<Void> handleDuplicateEmail(DuplicateEmailException e) {
         return ApiResponse.fail(e.getMessage());
     }
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(ResourceNotFound.class)
+    public ApiResponse<Void> handleNotFound(ResourceNotFound e) {
+        return ApiResponse.fail(e.getMessage());
+    }
 }

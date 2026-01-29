@@ -1,4 +1,4 @@
-package kr.co.heavyorder.api.web.dto;
+package kr.co.heavyorder.api.web.dto.product;
 
 import kr.co.heavyorder.api.domain.product.Product;
 import lombok.Getter;
