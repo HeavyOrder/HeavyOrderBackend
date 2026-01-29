@@ -1,9 +1,26 @@
 package kr.co.heavyorder.api.web.dto;
 
+import kr.co.heavyorder.api.domain.product.Product;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 
-public record PartResponseDTO(String supplier, String name, String description, BigDecimal price) {
-    public static PartResponseDTO of(String supplier, String name, String description, BigDecimal price) {
-        return new PartResponseDTO(supplier, name, description, price);
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+public class PartResponseDTO {
+    private Long id;
+    private String supplier;
+    private String name;
+    private BigDecimal price;
+
+    public static PartResponseDTO of(Long id, String supplier, String name, BigDecimal price) {
+        return new PartResponseDTO(id, supplier, name, price);
+    }
+
+    public static PartResponseDTO from(Product product) {
+        return new PartResponseDTO(product.getId(), product.getSupplier().getBusinessName(), product.getName(), product.getPrice());
     }
 }
