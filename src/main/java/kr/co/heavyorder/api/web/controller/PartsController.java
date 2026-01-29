@@ -1,5 +1,6 @@
 package kr.co.heavyorder.api.web.controller;
 
+import jakarta.validation.Valid;
 import kr.co.heavyorder.api.application.PartsService;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.web.SessionConst;
@@ -35,9 +36,8 @@ public class PartsController {
     }
 
     @PostMapping()
-    public ApiResponse<PartDetailResponseDTO> registryPart(@RequestBody PartRegisterDTO partInfo, @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member) {
-        partInfo.setMember(member);
-        PartDetailResponseDTO savedPart = partsService.registryPart(partInfo);
+    public ApiResponse<PartDetailResponseDTO> registryPart(@RequestBody @Valid PartRegisterDTO partInfo, @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member) {
+        PartDetailResponseDTO savedPart = partsService.registryPart(partInfo, member);
         return ApiResponse.success("상품이 성공적으로 저장되었습니다.", savedPart);
     }
 }
