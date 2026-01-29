@@ -15,7 +15,7 @@ import java.io.IOException;
 @RestController
 public class HomeController {
     @GetMapping("/")
-    public ApiResponse<MemberResponseDTO> home(HttpServletRequest request, HttpServletResponse response) throws IOException {
+    public ApiResponse<MemberResponseDTO> home(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null) {
             return ApiResponse.fail("로그인이 필요한 사용자입니다.");
