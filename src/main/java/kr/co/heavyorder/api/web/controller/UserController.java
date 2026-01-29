@@ -18,11 +18,11 @@ public class UserController {
     public ApiResponse<MemberResponseDTO> myInfo(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null) {
-            throw new UnauthorizedException();
+            throw new UnauthorizedException("로그인이 필요합니다.");
         }
         Member member = (Member) session.getAttribute(SessionConst.LOGIN_MEMBER);
         if (member == null) {
-            throw new UnauthorizedException();
+            throw new UnauthorizedException("로그인이 필요합니다.");
         }
         MemberResponseDTO memberResponse = MemberResponseDTO.from(member);
         return ApiResponse.success(memberResponse);
