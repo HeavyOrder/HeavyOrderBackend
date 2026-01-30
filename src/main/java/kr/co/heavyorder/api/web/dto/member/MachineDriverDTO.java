@@ -1,4 +1,4 @@
-package kr.co.heavyorder.api.web.dto;
+package kr.co.heavyorder.api.web.dto.member;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;

@@ -1,5 +1,6 @@
 package kr.co.heavyorder.api.web.dto.product;
 
+import kr.co.heavyorder.api.domain.order.PurchaseOrderItem;
 import kr.co.heavyorder.api.domain.product.Product;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

@@ -1,4 +1,4 @@
-package kr.co.heavyorder.api.web.dto;
+package kr.co.heavyorder.api.web.dto.member;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -6,7 +6,7 @@ import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class SupplierCompanyDTO extends MemberDTO {
+public class RepairShopDTO extends MemberDTO {
     @NotBlank
     private String businessName;
     @NotBlank

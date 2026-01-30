@@ -6,6 +6,9 @@ import kr.co.heavyorder.api.application.MemberService;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.web.SessionConst;
 import kr.co.heavyorder.api.web.dto.*;
+import kr.co.heavyorder.api.web.dto.member.MachineDriverDTO;
+import kr.co.heavyorder.api.web.dto.member.RepairShopDTO;
+import kr.co.heavyorder.api.web.dto.member.SupplierCompanyDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

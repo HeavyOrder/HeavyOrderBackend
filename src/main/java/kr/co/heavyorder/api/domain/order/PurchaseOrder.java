@@ -3,8 +3,6 @@ package kr.co.heavyorder.api.domain.order;
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
 import kr.co.heavyorder.api.domain.member.Member;
-import kr.co.heavyorder.api.domain.member.RepairShop;
-import kr.co.heavyorder.api.domain.member.SupplierCompany;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
@@ -39,13 +37,22 @@ public class PurchaseOrder extends BaseTimeEntity {
     private OrderStatus orderStatus;
 
     @Column(nullable = false)
+    private String receiverName;
+
+    @Column(nullable = false)
+    private String phoneNumber;
+
+    @Column(nullable = false)
     private String address;
 
     @Builder
-    public PurchaseOrder(Member buyer, BigDecimal totalAmount, OrderStatus orderStatus) {
+    public PurchaseOrder(Member buyer, BigDecimal totalAmount, OrderStatus orderStatus, String receiverName, String phoneNumber, String address) {
         this.buyer = buyer;
         this.totalAmount = totalAmount;
         this.orderStatus = orderStatus;
+        this.receiverName = receiverName;
+        this.phoneNumber = phoneNumber;
+        this.address = address;
     }
 
     public void addOrderItem(PurchaseOrderItem item) {

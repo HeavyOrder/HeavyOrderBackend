@@ -1,14 +1,18 @@
 package kr.co.heavyorder.api.web.dto;
 
-import kr.co.heavyorder.api.domain.product.Product;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Value;
 
-import java.math.BigDecimal;
+import java.util.List;
 
 @Value
 public class OrderDTO {
-    Product product;
-    Long quantity;
+    @NotBlank
+    String receiverName;
+    @NotBlank
     String phoneNumber;
+    @NotBlank
     String address;
+
+    List<OrderItemDTO> items;
 }
