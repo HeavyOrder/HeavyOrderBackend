@@ -1,0 +1,20 @@
+package kr.co.heavyorder.api.web.dto;
+
+import kr.co.heavyorder.api.domain.order.OrderStatus;
+import kr.co.heavyorder.api.domain.order.PurchaseOrder;
+import kr.co.heavyorder.api.domain.order.PurchaseOrderItem;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+
+public record MyOrderListDTO(String title, BigDecimal totalAmount, OrderStatus orderStatus, LocalDateTime orderTime) {
+    public static MyOrderListDTO from(PurchaseOrder order) {
+        List<PurchaseOrderItem> orderedItems = order.getItems();
+        String orderTitle = orderedItems.getFirst().getProduct().getName();
+        if (orderedItems.size() > 1) {
+            orderTitle += " 외 " + (orderedItems.size() - 1) + "건";
+        }
+        return new MyOrderListDTO(orderTitle, order.getTotalAmount(), order.getOrderStatus(), order.getCreatedAt());
+    }
+}

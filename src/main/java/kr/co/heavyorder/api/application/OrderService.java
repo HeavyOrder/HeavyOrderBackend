@@ -8,14 +8,17 @@ import kr.co.heavyorder.api.domain.product.Product;
 import kr.co.heavyorder.api.exception.ResourceNotFound;
 import kr.co.heavyorder.api.infra.repository.ProductRepository;
 import kr.co.heavyorder.api.infra.repository.PurchaseOrderRepository;
+import kr.co.heavyorder.api.web.dto.MyOrderListDTO;
 import kr.co.heavyorder.api.web.dto.OrderDTO;
 import kr.co.heavyorder.api.web.dto.OrderItemDTO;
+import kr.co.heavyorder.api.web.dto.OrderResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @Transactional
@@ -39,6 +42,11 @@ public class OrderService {
         items.forEach(purchaseOrder::addOrderItem);
 
         return orderRepository.save(purchaseOrder);
+    }
+
+    public List<MyOrderListDTO> getAllMyOrder(Member buyer) {
+        List<PurchaseOrder> myOrders = orderRepository.findByBuyerId(buyer.getId());
+        return myOrders.stream().map(MyOrderListDTO::from).toList();
     }
 
 }
