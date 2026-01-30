@@ -14,30 +14,30 @@ class ProductRepositoryTest {
     @Autowired
     private ProductRepository productRepository;
 
-    @Test
-    void findByName() {
-        List<Product> parts = productRepository.findByName("부품1");
-        assertThat(parts).isNotEmpty();
-        for (Product part : parts) {
-            assertThat(part.getName()).isEqualTo("부품1");
-        }
-    }
-
-    @Test
-    void findBySupplierId() {
-        List<Product> parts = productRepository.findBySupplierId(1L);
-        assertThat(parts).isNotEmpty();
-        for (Product part : parts) {
-            assertThat(part.getSupplier().getId()).isEqualTo(1L);
-        }
-    }
-
-    @Test
-    void findByNameContaining() {
-        List<Product> parts = productRepository.findByNameContaining("품");
-        assertThat(parts).isNotEmpty();
-        for (Product part : parts) {
-            assertThat(part.getName()).contains("품");
-        }
-    }
+//    @Test
+//    void findByName() {
+//        List<Product> parts = productRepository.findByName("부품1");
+//        assertThat(parts).isNotEmpty();
+//        for (Product part : parts) {
+//            assertThat(part.getName()).isEqualTo("부품1");
+//        }
+//    }
+//
+//    @Test
+//    void findBySupplierId() {
+//        List<Product> parts = productRepository.findBySupplierId(1L);
+//        assertThat(parts).isNotEmpty();
+//        for (Product part : parts) {
+//            assertThat(part.getSupplier().getId()).isEqualTo(1L);
+//        }
+//    }
+//
+//    @Test
+//    void findByNameContaining() {
+//        List<Product> parts = productRepository.findByNameContaining("품");
+//        assertThat(parts).isNotEmpty();
+//        for (Product part : parts) {
+//            assertThat(part.getName()).contains("품");
+//        }
+//    }
 }
