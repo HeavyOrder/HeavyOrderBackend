@@ -4,6 +4,7 @@ import kr.co.heavyorder.api.domain.order.OrderStatus;
 import lombok.Value;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Value
@@ -14,4 +15,6 @@ public class OrderResponseDTO {
     String receiverName;
     String phoneNumber;
     String address;
+    LocalDateTime orderTime;
+
 }

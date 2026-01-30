@@ -3,16 +3,11 @@ package kr.co.heavyorder.api.web.controller;
 import kr.co.heavyorder.api.application.OrderService;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.order.PurchaseOrder;
+import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.web.SessionConst;
-import kr.co.heavyorder.api.web.dto.ApiResponse;
-import kr.co.heavyorder.api.web.dto.OrderDTO;
-import kr.co.heavyorder.api.web.dto.OrderItemResponseDTO;
-import kr.co.heavyorder.api.web.dto.OrderResponseDTO;
+import kr.co.heavyorder.api.web.dto.*;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.SessionAttribute;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -22,9 +17,22 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping("/order")
-    public ApiResponse<OrderResponseDTO> orderItems(@RequestBody OrderDTO orderRequest, @SessionAttribute(SessionConst.LOGIN_MEMBER)Member member) {
+    public ApiResponse<OrderResponseDTO> orderItems(@RequestBody OrderDTO orderRequest, @SessionAttribute(value = SessionConst.LOGIN_MEMBER, required = false)Member member) {
+        checkUser(member);
         PurchaseOrder order = orderService.createOrder(orderRequest, member);
         List<OrderItemResponseDTO> orderedItems = order.getItems().stream().map(OrderItemResponseDTO::from).toList();
-        return ApiResponse.success(new OrderResponseDTO(orderedItems, order.getTotalAmount(), order.getOrderStatus(), order.getReceiverName(), order.getPhoneNumber(), order.getAddress()));
+        return ApiResponse.success(new OrderResponseDTO(orderedItems, order.getTotalAmount(), order.getOrderStatus(), order.getReceiverName(), order.getPhoneNumber(), order.getAddress(), order.getCreatedAt()));
+    }
+
+    private static void checkUser(Member member) {
+        if (member == null) {
+            throw new UnauthorizedException("다시 로그인 해주세요.");
+        }
+    }
+
+    @GetMapping("/myorder")
+    public ApiResponse<List<MyOrderListDTO>> myOrders(@SessionAttribute(value = SessionConst.LOGIN_MEMBER, required = false) Member member) {
+        checkUser(member);
+        return ApiResponse.success(orderService.getAllMyOrder(member));
     }
 }
