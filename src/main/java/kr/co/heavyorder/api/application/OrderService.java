@@ -1,0 +1,44 @@
+package kr.co.heavyorder.api.application;
+
+import kr.co.heavyorder.api.domain.member.Member;
+import kr.co.heavyorder.api.domain.order.OrderStatus;
+import kr.co.heavyorder.api.domain.order.PurchaseOrder;
+import kr.co.heavyorder.api.domain.order.PurchaseOrderItem;
+import kr.co.heavyorder.api.domain.product.Product;
+import kr.co.heavyorder.api.exception.ResourceNotFound;
+import kr.co.heavyorder.api.infra.repository.ProductRepository;
+import kr.co.heavyorder.api.infra.repository.PurchaseOrderRepository;
+import kr.co.heavyorder.api.web.dto.OrderDTO;
+import kr.co.heavyorder.api.web.dto.OrderItemDTO;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+
+@Service
+@Transactional
+@RequiredArgsConstructor
+public class OrderService {
+    private final PurchaseOrderRepository orderRepository;
+    private final ProductRepository productRepository;
+
+    public PurchaseOrder createOrder(OrderDTO orderRequest, Member buyer) {
+        ArrayList<PurchaseOrderItem> items = new ArrayList<>();
+        BigDecimal totalPrice = BigDecimal.ZERO;
+        for (OrderItemDTO itemInfo : orderRequest.getItems()) {
+            Product product = productRepository.findById(itemInfo.getProductId()).orElseThrow(() -> new ResourceNotFound("존재하지 않는 상품입니다."));
+            PurchaseOrderItem item = PurchaseOrderItem.builder()
+                    .product(product).quantity(itemInfo.getQuantity()).unitPriceSnapshot(product.getPrice()).build();
+            items.add(item);
+            totalPrice = totalPrice.add(product.getPrice().multiply(BigDecimal.valueOf(itemInfo.getQuantity())));
+        }
+        PurchaseOrder purchaseOrder = PurchaseOrder.builder()
+                .buyer(buyer).totalAmount(totalPrice).orderStatus(OrderStatus.PENDING).receiverName(orderRequest.getReceiverName()).phoneNumber(orderRequest.getPhoneNumber()).address(orderRequest.getAddress()).build();
+        items.forEach(purchaseOrder::addOrderItem);
+
+        return orderRepository.save(purchaseOrder);
+    }
+
+}

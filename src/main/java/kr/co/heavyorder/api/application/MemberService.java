@@ -6,11 +6,13 @@ import kr.co.heavyorder.api.exception.DuplicateEmailException;
 import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.infra.repository.MemberRepository;
 import kr.co.heavyorder.api.web.dto.*;
+import kr.co.heavyorder.api.web.dto.member.MachineDriverDTO;
+import kr.co.heavyorder.api.web.dto.member.MemberDTO;
+import kr.co.heavyorder.api.web.dto.member.RepairShopDTO;
+import kr.co.heavyorder.api.web.dto.member.SupplierCompanyDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor

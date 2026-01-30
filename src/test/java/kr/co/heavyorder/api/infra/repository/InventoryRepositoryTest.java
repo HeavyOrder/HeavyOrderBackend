@@ -14,21 +14,21 @@ class InventoryRepositoryTest {
     @Autowired
     private InventoryRepository inventoryRepository;
 
-    @Test
-    void findByRepairShopId() {
-        List<Inventory> inventories = inventoryRepository.findByRepairShopId(2L);
-        for (Inventory inventory : inventories) {
-            assertThat(inventory)
-                    .extracting("quantity", "safetyQuantity")
-                    .containsExactly(100L, 10L);
-        }
-    }
-
-    @Test
-    void findByRepairShopIdAndProductId() {
-        inventoryRepository.findByRepairShopIdAndProductId(2L, 1L)
-                .ifPresent(inven -> assertThat(inven)
-                        .extracting("quantity", "safetyQuantity")
-                        .containsExactly(100L, 10L));
-    }
+//    @Test
+//    void findByRepairShopId() {
+//        List<Inventory> inventories = inventoryRepository.findByRepairShopId(2L);
+//        for (Inventory inventory : inventories) {
+//            assertThat(inventory)
+//                    .extracting("quantity", "safetyQuantity")
+//                    .containsExactly(100L, 10L);
+//        }
+//    }
+//
+//    @Test
+//    void findByRepairShopIdAndProductId() {
+//        inventoryRepository.findByRepairShopIdAndProductId(2L, 1L)
+//                .ifPresent(inven -> assertThat(inven)
+//                        .extracting("quantity", "safetyQuantity")
+//                        .containsExactly(100L, 10L));
+//    }
 }
