@@ -13,7 +13,7 @@ public record MyOrderListDTO(String title, BigDecimal totalAmount, OrderStatus o
         List<PurchaseOrderItem> orderedItems = order.getItems();
         String orderTitle = orderedItems.getFirst().getProduct().getName();
         if (orderedItems.size() > 1) {
-            orderTitle += " 외 " + (orderedItems.size() - 1) + "건";
+            orderTitle = String.format("%s 외 %d건", orderTitle, orderedItems.size() - 1);
         }
         return new MyOrderListDTO(orderTitle, order.getTotalAmount(), order.getOrderStatus(), order.getCreatedAt());
     }

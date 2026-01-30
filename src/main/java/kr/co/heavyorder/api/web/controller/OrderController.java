@@ -17,7 +17,7 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping("/order")
-    public ApiResponse<OrderResponseDTO> orderItems(@RequestBody OrderDTO orderRequest, @SessionAttribute(SessionConst.LOGIN_MEMBER)Member member) {
+    public ApiResponse<OrderResponseDTO> orderItems(@RequestBody OrderDTO orderRequest, @SessionAttribute(value = SessionConst.LOGIN_MEMBER, required = false)Member member) {
         checkUser(member);
         PurchaseOrder order = orderService.createOrder(orderRequest, member);
         List<OrderItemResponseDTO> orderedItems = order.getItems().stream().map(OrderItemResponseDTO::from).toList();
@@ -31,7 +31,7 @@ public class OrderController {
     }
 
     @GetMapping("/myorder")
-    public ApiResponse<List<MyOrderListDTO>> myOrders(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member member) {
+    public ApiResponse<List<MyOrderListDTO>> myOrders(@SessionAttribute(value = SessionConst.LOGIN_MEMBER, required = false) Member member) {
         checkUser(member);
         return ApiResponse.success(orderService.getAllMyOrder(member));
     }
