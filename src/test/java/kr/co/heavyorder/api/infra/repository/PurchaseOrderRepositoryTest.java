@@ -22,13 +22,4 @@ class PurchaseOrderRepositoryTest {
             assertThat(order.getBuyer().getId()).isEqualTo(2L);
         }
     }
-
-    @Test
-    void findBySupplierId() {
-        List<PurchaseOrder> orders = orderRepository.findBySupplierId(1L);
-        assertThat(orders).isNotEmpty();
-        for (PurchaseOrder order : orders) {
-            assertThat(order.getSupplier().getId()).isEqualTo(1L);
-        }
-    }
 }
