@@ -8,10 +8,10 @@ import kr.co.heavyorder.api.domain.product.Product;
 import kr.co.heavyorder.api.exception.ResourceNotFound;
 import kr.co.heavyorder.api.infra.repository.ProductRepository;
 import kr.co.heavyorder.api.infra.repository.PurchaseOrderRepository;
-import kr.co.heavyorder.api.web.dto.MyOrderListDTO;
-import kr.co.heavyorder.api.web.dto.OrderDTO;
-import kr.co.heavyorder.api.web.dto.OrderItemDTO;
-import kr.co.heavyorder.api.web.dto.OrderResponseDTO;
+import kr.co.heavyorder.api.web.dto.order.repairshop.MyOrderListDTO;
+import kr.co.heavyorder.api.web.dto.order.repairshop.OrderDTO;
+import kr.co.heavyorder.api.web.dto.order.repairshop.OrderItemDTO;
+import kr.co.heavyorder.api.web.dto.order.repairshop.OrderResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,7 +23,7 @@ import java.util.List;
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class OrderService {
+public class RepairShopOrderService {
     private final PurchaseOrderRepository orderRepository;
     private final ProductRepository productRepository;
 
@@ -49,4 +49,9 @@ public class OrderService {
         return myOrders.stream().map(MyOrderListDTO::from).toList();
     }
 
+    public OrderResponseDTO cancelOrder(Long id) {
+        PurchaseOrder order = orderRepository.findById(id).orElseThrow(() -> new ResourceNotFound("주문 정보가 없습니다."));
+        order.setOrderStatus(OrderStatus.CANCELED);
+        return OrderResponseDTO.from(order);
+    }
 }
