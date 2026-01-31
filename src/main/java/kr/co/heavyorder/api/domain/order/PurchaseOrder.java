@@ -3,10 +3,7 @@ package kr.co.heavyorder.api.domain.order;
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
 import kr.co.heavyorder.api.domain.member.Member;
-import lombok.AccessLevel;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -14,6 +11,7 @@ import java.util.List;
 
 @Entity
 @Getter
+@Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "purchase_orders")
 public class PurchaseOrder extends BaseTimeEntity {

@@ -1,4 +1,4 @@
-package kr.co.heavyorder.api.web.dto;
+package kr.co.heavyorder.api.web.dto.order.repairshop;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Value;
