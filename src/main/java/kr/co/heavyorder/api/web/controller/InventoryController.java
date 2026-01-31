@@ -21,7 +21,7 @@ public class InventoryController {
 
     @GetMapping()
     public ApiResponse<List<InventoryResponseDTO>> getMyInventories(
-            @SessionAttribute(SessionConst.LOGIN_MEMBER)Member member, @ModelAttribute InventorySearchDTO searchDTO) {
+            @SessionAttribute(value = SessionConst.LOGIN_MEMBER, required = false)Member member, @ModelAttribute InventorySearchDTO searchDTO) {
         if (member == null) {
             throw new UnauthorizedException("다시 로그인해주세요.");
         }
