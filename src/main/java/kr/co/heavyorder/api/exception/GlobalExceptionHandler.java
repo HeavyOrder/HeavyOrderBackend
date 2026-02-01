@@ -13,14 +13,22 @@ public class GlobalExceptionHandler {
     public ApiResponse<Void> handleUnauthorizedUser(UnauthorizedException e) {
         return ApiResponse.fail(e.getMessage());
     }
+
     @ResponseStatus(HttpStatus.CONFLICT)
     @ExceptionHandler(DuplicateEmailException.class)
     public ApiResponse<Void> handleDuplicateEmail(DuplicateEmailException e) {
         return ApiResponse.fail(e.getMessage());
     }
+
     @ResponseStatus(HttpStatus.NOT_FOUND)
     @ExceptionHandler(ResourceNotFound.class)
     public ApiResponse<Void> handleNotFound(ResourceNotFound e) {
+        return ApiResponse.fail(e.getMessage());
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(WrongRequestException.class)
+    public ApiResponse<Void> handleBadRequest(WrongRequestException e) {
         return ApiResponse.fail(e.getMessage());
     }
 }
