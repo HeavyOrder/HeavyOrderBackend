@@ -25,6 +25,6 @@ public interface InventoryRepository extends JpaRepository<Inventory, Long> {
 
     @Modifying(clearAutomatically = true)
     @Query("UPDATE Inventory i SET i.quantity = i.quantity - :consumeQuantity WHERE i.repairShop.id = :repairShopId AND i.product.id = :productId " +
-            "AND i.quantity - :consumeQuantity > 0")
+            "AND i.quantity - :consumeQuantity >= 0")
     int deductQuantityFromInventory(@Param("repairShopId") Long repairShopId, @Param("productId") Long productId, @Param("consumeQuantity") Long consumeQuantity);
 }

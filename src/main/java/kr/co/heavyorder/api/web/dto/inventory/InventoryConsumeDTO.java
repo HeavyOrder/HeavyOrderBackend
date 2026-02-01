@@ -1,4 +1,7 @@
 package kr.co.heavyorder.api.web.dto.inventory;
 
-public record InventoryConsumeDTO(Long productId, Long consumeQuantity) {
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+public record InventoryConsumeDTO(@NotNull Long productId, @Positive Long consumeQuantity) {
 }

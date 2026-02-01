@@ -48,7 +48,7 @@ public class InventoryService {
     public void deductPartFromMyInventory(Long memberId, InventoryConsumeDTO consumeDTO) {
         int row = inventoryRepository.deductQuantityFromInventory(memberId, consumeDTO.productId(), consumeDTO.consumeQuantity());
         if (row == 0) {
-            throw new WrongRequestException("재고 차감에 실패했습니다.");
+            throw new WrongRequestException("재고가 부족하거나 상품이 존재하지 않습니다.");
         }
     }
 }
