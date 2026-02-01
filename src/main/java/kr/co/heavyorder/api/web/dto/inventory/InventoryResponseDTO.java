@@ -1,4 +1,4 @@
-package kr.co.heavyorder.api.web.dto;
+package kr.co.heavyorder.api.web.dto.inventory;
 
 import kr.co.heavyorder.api.domain.inventory.Inventory;
 
