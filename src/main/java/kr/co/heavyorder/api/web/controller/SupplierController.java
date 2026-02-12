@@ -20,10 +20,7 @@ public class SupplierController {
     private final SupplierOrderService supplierOrderService;
 
     @GetMapping("/orders")
-    public ApiResponse<List<SupplierOrderDTO>> getMyOrders(@SessionAttribute(value = SessionConst.LOGIN_MEMBER, required = false) Member member) {
-        if (member == null) {
-            throw new UnauthorizedException("다시 로그인해주세요.");
-        }
+    public ApiResponse<List<SupplierOrderDTO>> getMyOrders(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member member) {
         if (member.getRole() == RoleType.DRIVER || member.getRole() == RoleType.REPAIR_SHOP) {
             throw new UnauthorizedException("접근 권한이 없습니다.");
         }
@@ -31,10 +28,7 @@ public class SupplierController {
     }
 
     @PatchMapping("/orders")
-    public ApiResponse<Void> changeOrderStatus(@SessionAttribute(value = SessionConst.LOGIN_MEMBER, required = false) Member member, @RequestBody ChangeOrderStatusDTO statusDTO) {
-        if (member == null) {
-            throw new UnauthorizedException("다시 로그인해주세요.");
-        }
+    public ApiResponse<Void> changeOrderStatus(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member member, @RequestBody ChangeOrderStatusDTO statusDTO) {
         if (member.getRole() == RoleType.DRIVER || member.getRole() == RoleType.REPAIR_SHOP) {
             throw new UnauthorizedException("접근 권한이 없습니다.");
         }
