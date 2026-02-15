@@ -6,9 +6,11 @@ import jakarta.servlet.http.HttpSession;
 import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.web.SessionConst;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 @Slf4j
+@Component
 public class LoginCheckInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
