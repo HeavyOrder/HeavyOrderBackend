@@ -23,10 +23,6 @@ public class Reservation extends BaseTimeEntity {
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "shop_id", nullable = false)
-    private Member repairShop;
-
     @Column(nullable = false)
     private LocalDateTime reservationTime;
 
