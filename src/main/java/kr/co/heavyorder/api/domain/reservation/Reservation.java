@@ -3,7 +3,6 @@ package kr.co.heavyorder.api.domain.reservation;
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
 import kr.co.heavyorder.api.domain.member.Customer;
-import kr.co.heavyorder.api.domain.member.Member;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
