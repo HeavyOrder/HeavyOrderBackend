@@ -14,8 +14,6 @@ public class OrderDTO {
     String phoneNumber;
     @NotBlank
     String address;
-    @NotNull
-    Long supplierId;
 
     List<OrderItemDTO> items;
 }

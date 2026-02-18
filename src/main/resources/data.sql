@@ -93,13 +93,13 @@ INSERT INTO purchase_order_items (order_id, product_id, quantity, unit_price_sna
 VALUES (2, 5, 1, 89000, NOW(), NOW());
 
 -- ========================================
--- 예약 (reservations)
+-- 예약 (reservations) - 장비기사(6) → 공업사
 -- ========================================
-INSERT INTO reservations (customer_id, reservation_time, reservation_status, memo, created_at, updated_at)
-VALUES (1, '2026-02-20 10:00:00', 'PENDING', '브레이크 소음 점검', NOW(), NOW());
+INSERT INTO reservations (driver_id, shop_id, reservation_time, reservation_status, memo, created_at, updated_at)
+VALUES (6, 2, '2026-02-20 10:00:00', 'PENDING', '브레이크 소음 점검', NOW(), NOW());
 
-INSERT INTO reservations (customer_id, reservation_time, reservation_status, memo, created_at, updated_at)
-VALUES (2, '2026-02-21 14:00:00', 'APPROVED', '엔진오일 교체', NOW(), NOW());
+INSERT INTO reservations (driver_id, shop_id, reservation_time, reservation_status, memo, created_at, updated_at)
+VALUES (6, 3, '2026-02-21 14:00:00', 'APPROVED', '엔진오일 교체', NOW(), NOW());
 
-INSERT INTO reservations (customer_id, reservation_time, reservation_status, memo, created_at, updated_at)
-VALUES (3, '2026-02-19 09:00:00', 'COMPLETED', '와이퍼 교체 완료', NOW(), NOW());
+INSERT INTO reservations (driver_id, shop_id, reservation_time, reservation_status, memo, created_at, updated_at)
+VALUES (6, 2, '2026-02-19 09:00:00', 'COMPLETED', '와이퍼 교체 완료', NOW(), NOW());

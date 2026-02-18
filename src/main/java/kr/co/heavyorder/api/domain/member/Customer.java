@@ -15,6 +15,11 @@ public class Customer extends BaseTimeEntity {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "customer_id")
     private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "driver_id")
+    private Member driver;
+
     @Column(nullable = false)
     private String name;
     private String phoneNumber;
@@ -32,7 +37,8 @@ public class Customer extends BaseTimeEntity {
     private Member repairShop;
 
     @Builder
-    public Customer(String name, String phoneNumber, Member repairShop) {
+    public Customer(Member driver, String name, String phoneNumber, Member repairShop) {
+        this.driver = driver;
         this.name = name;
         this.phoneNumber = phoneNumber;
         this.repairShop = repairShop;

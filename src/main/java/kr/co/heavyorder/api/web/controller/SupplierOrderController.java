@@ -16,7 +16,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/supplier")
-public class SupplierController {
+public class SupplierOrderController {
     private final SupplierOrderService supplierOrderService;
 
     @GetMapping("/orders")

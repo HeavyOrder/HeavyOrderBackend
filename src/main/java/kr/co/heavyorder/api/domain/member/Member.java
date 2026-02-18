@@ -3,7 +3,10 @@ package kr.co.heavyorder.api.domain.member;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
+import kr.co.heavyorder.api.domain.reservation.Reservation;
 import lombok.*;
+
+import java.util.List;
 
 @Entity
 @Getter

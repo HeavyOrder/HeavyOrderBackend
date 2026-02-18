@@ -20,13 +20,13 @@ public class CustomerController {
     private final CustomerService customerService;
 
     @PostMapping("/customer")
-    ApiResponse<Long> addCustomer(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member repairShop, @Valid @RequestBody CustomerDTO customer) {
+    public ApiResponse<Long> addCustomer(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member repairShop, @Valid @RequestBody CustomerDTO customer) {
         Long id = customerService.registerMyCustomer(repairShop.getId(), customer);
         return ApiResponse.success("고객 등록 완료", id);
     }
 
     @GetMapping("/customer")
-    ApiResponse<List<CustomerResponseDTO>> getMyCustomerList(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member repairShop) {
+    public ApiResponse<List<CustomerResponseDTO>> getMyCustomerList(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member repairShop) {
         List<CustomerResponseDTO> list = customerService.getAllMyCustomer(repairShop.getId()).stream()
                 .map(customer -> new CustomerResponseDTO(customer.getId(), customer.getName(), customer.getPhoneNumber()))
                 .toList();
@@ -34,13 +34,13 @@ public class CustomerController {
     }
 
     @GetMapping("/customer/{id}")
-    ApiResponse<CustomerResponseDTO> getMyCustomer(@PathVariable Long id) {
+    public ApiResponse<CustomerResponseDTO> getMyCustomer(@PathVariable Long id) {
         Customer customer = customerService.findCustomer(id);
         return ApiResponse.success(new CustomerResponseDTO(customer.getId(), customer.getName(), customer.getPhoneNumber()));
     }
 
     @PutMapping("/customer/{id}")
-    ApiResponse<Void> editMyCustomer(@PathVariable Long id, @RequestBody CustomerUpdateDTO customerDTO) {
+    public ApiResponse<Void> editMyCustomer(@PathVariable Long id, @RequestBody CustomerUpdateDTO customerDTO) {
         customerService.updateMyCustomer(id, customerDTO);
         return ApiResponse.success("업데이트 성공", null);
     }
