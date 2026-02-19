@@ -34,8 +34,8 @@ public class CustomerController {
     }
 
     @GetMapping("/customer/{id}")
-    public ApiResponse<CustomerResponseDTO> getMyCustomer(@PathVariable Long id) {
-        Customer customer = customerService.findCustomer(id);
+    public ApiResponse<CustomerResponseDTO> getMyCustomer(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member repairShop, @PathVariable Long id) {
+        Customer customer = customerService.findCustomer(repairShop, id);
         return ApiResponse.success(new CustomerResponseDTO(customer.getId(), customer.getName(), customer.getPhoneNumber()));
     }
 
