@@ -1,5 +1,6 @@
 package kr.co.heavyorder.api.web.controller;
 
+import jakarta.validation.Valid;
 import kr.co.heavyorder.api.application.InventoryService;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.web.SessionConst;
@@ -27,7 +28,7 @@ public class InventoryController {
 
     @PatchMapping("")
     public ApiResponse<Void> deductInventory(
-            @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member, @RequestBody InventoryConsumeDTO consumeDTO) {
+            @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member, @Valid @RequestBody InventoryConsumeDTO consumeDTO) {
         inventoryService.deductPartFromMyInventory(member.getId(), consumeDTO);
         return ApiResponse.success("재고 차감 완료", null);
     }

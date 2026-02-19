@@ -3,6 +3,7 @@ package kr.co.heavyorder.api.application;
 import kr.co.heavyorder.api.domain.member.Customer;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.exception.ResourceNotFound;
+import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.infra.repository.CustomerRepository;
 import kr.co.heavyorder.api.infra.repository.MemberRepository;
 import kr.co.heavyorder.api.web.dto.member.CustomerDTO;
@@ -48,8 +49,11 @@ public class CustomerService {
         return customerRepository.findCustomerByRepairShopId(repairShopId);
     }
 
-    public Customer findCustomer(Long customerId) {
-        return customerRepository.findById(customerId).orElseThrow(() -> new ResourceNotFound("고객 정보가 없습니다."));
+    public Customer findCustomer(Member shop, Long customerId) {
+        Customer customer = customerRepository.findById(customerId).orElseThrow(() -> new ResourceNotFound("고객 정보가 없습니다."));
+        if (!customer.getRepairShop().getId().equals(shop.getId()))
+            throw new UnauthorizedException("열람 권한이 없습니다.");
+        return customer;
     }
 
 }

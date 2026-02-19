@@ -1,5 +1,6 @@
 package kr.co.heavyorder.api.web.controller;
 
+import jakarta.validation.Valid;
 import kr.co.heavyorder.api.application.RepairShopOrderService;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.order.PurchaseOrder;
@@ -20,7 +21,7 @@ public class RepairShopOrderController {
     private final RepairShopOrderService repairShopOrderService;
 
     @PostMapping("/orders")
-    public ApiResponse<OrderResponseDTO> orderItems(@RequestBody OrderDTO orderRequest, @SessionAttribute(SessionConst.LOGIN_MEMBER)Member member) {
+    public ApiResponse<OrderResponseDTO> orderItems(@Valid @RequestBody OrderDTO orderRequest, @SessionAttribute(SessionConst.LOGIN_MEMBER)Member member) {
         PurchaseOrder order = repairShopOrderService.createOrder(orderRequest, member);
         List<OrderItemResponseDTO> orderedItems = order.getItems().stream().map(OrderItemResponseDTO::from).toList();
         return ApiResponse.success(new OrderResponseDTO(orderedItems, order.getTotalAmount(), order.getOrderStatus(), order.getReceiverName(), order.getPhoneNumber(), order.getAddress(), order.getCreatedAt()));

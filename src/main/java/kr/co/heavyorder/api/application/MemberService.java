@@ -3,6 +3,7 @@ package kr.co.heavyorder.api.application;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.RoleType;
 import kr.co.heavyorder.api.exception.DuplicateEmailException;
+import kr.co.heavyorder.api.exception.ResourceNotFound;
 import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.infra.repository.MemberRepository;
 import kr.co.heavyorder.api.web.dto.*;
@@ -46,6 +47,10 @@ public class MemberService {
             throw new UnauthorizedException("이메일이나 비밀번호가 올바르지 않습니다.");
         }
         return member;
+    }
+
+    public Member findMemberById(Long id) {
+        return memberRepository.findById(id).orElseThrow(() -> new ResourceNotFound("존재하지 않는 회원입니다."));
     }
 
     private void checkExistEmail(MemberDTO dto) {

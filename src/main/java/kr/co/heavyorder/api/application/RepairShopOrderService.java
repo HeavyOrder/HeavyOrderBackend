@@ -33,9 +33,10 @@ public class RepairShopOrderService {
     public PurchaseOrder createOrder(OrderDTO orderRequest, Member buyer) {
         ArrayList<PurchaseOrderItem> items = new ArrayList<>();
         BigDecimal totalPrice = BigDecimal.ZERO;
+        Long supplierId = productRepository.findById(orderRequest.getItems().getFirst().getProductId()).orElseThrow(() -> new ResourceNotFound("존재하지 않는 상품입니다.")).getSupplier().getId();
         for (OrderItemDTO itemInfo : orderRequest.getItems()) {
             Product product = productRepository.findById(itemInfo.getProductId()).orElseThrow(() -> new ResourceNotFound("존재하지 않는 상품입니다."));
-            if (!product.getSupplier().getId().equals(orderRequest.getSupplierId())) {
+            if (!product.getSupplier().getId().equals(supplierId)) {
                 throw new WrongRequestException("하나의 주문에는 하나의 공급자의 상품만 담을 수 있습니다.");
             }
             PurchaseOrderItem item = PurchaseOrderItem.builder()
@@ -44,7 +45,7 @@ public class RepairShopOrderService {
             totalPrice = totalPrice.add(product.getPrice().multiply(BigDecimal.valueOf(itemInfo.getQuantity())));
         }
 
-        Member supplier = memberRepository.findById(orderRequest.getSupplierId()).orElseThrow(() -> new ResourceNotFound("공급자 정보가 없습니다."));
+        Member supplier = memberRepository.findById(supplierId).orElseThrow(() -> new ResourceNotFound("공급자 정보가 없습니다."));
         PurchaseOrder purchaseOrder = PurchaseOrder.builder()
                 .buyer(buyer).supplier(supplier).totalAmount(totalPrice).orderStatus(OrderStatus.PENDING)
                 .receiverName(orderRequest.getReceiverName()).phoneNumber(orderRequest.getPhoneNumber()).address(orderRequest.getAddress()).build();
