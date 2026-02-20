@@ -8,9 +8,9 @@ import kr.co.heavyorder.api.exception.WrongRequestException;
 import kr.co.heavyorder.api.infra.repository.InventoryRepository;
 import kr.co.heavyorder.api.web.dto.inventory.InventoryConsumeDTO;
 import kr.co.heavyorder.api.web.dto.inventory.InventoryResponseDTO;
+import kr.co.heavyorder.api.web.dto.inventory.InventoryRestockDTO;
 import kr.co.heavyorder.api.web.dto.inventory.InventorySearchDTO;
 import lombok.RequiredArgsConstructor;
-import org.apache.coyote.BadRequestException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -51,5 +51,13 @@ public class InventoryService {
             throw new WrongRequestException("보유 수량보다 많이 출고할 수 없습니다.");
         product.deductQuantity(consumeDTO.consumeQuantity());
         return product.getSafetyQuantity() != null && product.getQuantity() <= product.getSafetyQuantity();
+    }
+
+    @Transactional
+    public void addPartToMyInventory(Member member, Long productId, InventoryRestockDTO restockDTO) {
+        Inventory product = inventoryRepository.findById(productId).orElseThrow(() -> new ResourceNotFound("존재하지 않는 상품입니다."));
+        if (!product.getRepairShop().getId().equals(member.getId()))
+            throw new UnauthorizedException("권한이 없습니다.");
+        product.addQuantity(restockDTO.restockQuantity());
     }
 }

@@ -7,6 +7,7 @@ import kr.co.heavyorder.api.web.SessionConst;
 import kr.co.heavyorder.api.web.dto.ApiResponse;
 import kr.co.heavyorder.api.web.dto.inventory.InventoryConsumeDTO;
 import kr.co.heavyorder.api.web.dto.inventory.InventoryResponseDTO;
+import kr.co.heavyorder.api.web.dto.inventory.InventoryRestockDTO;
 import kr.co.heavyorder.api.web.dto.inventory.InventorySearchDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -26,10 +27,17 @@ public class InventoryController {
         return ApiResponse.success(inventoryService.searchMyParts(member.getId(), searchDTO));
     }
 
-    @PatchMapping("/{id}")
+    @PatchMapping("/{id}/consume")
     public ApiResponse<Boolean> deductInventory(
             @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member, @PathVariable Long id, @Valid @RequestBody InventoryConsumeDTO consumeDTO) {
         boolean isShortage = inventoryService.deductPartFromMyInventory(member, id, consumeDTO);
         return ApiResponse.success("재고 차감 완료", isShortage);
+    }
+
+    @PatchMapping("/{id}/restock")
+    public ApiResponse<Void> addInventory(
+            @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member, @PathVariable Long id, @Valid @RequestBody InventoryRestockDTO restockDTO) {
+        inventoryService.addPartToMyInventory(member, id, restockDTO);
+        return ApiResponse.success("재고 입고 완료", null);
     }
 }
