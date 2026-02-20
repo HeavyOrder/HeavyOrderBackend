@@ -20,11 +20,4 @@ public interface InventoryRepository extends JpaRepository<Inventory, Long> {
             "WHERE p.name LIKE %:keyword% " +
             "AND i.repairShop.id = :memberId ")
     List<Inventory> searchMyPartsByName(@Param("memberId") Long memberId, @Param("keyword") String keyword);
-
-    void deleteByRepairShopIdAndProductId(Long repairShopId, Long productId);
-
-    @Modifying(clearAutomatically = true)
-    @Query("UPDATE Inventory i SET i.quantity = i.quantity - :consumeQuantity WHERE i.repairShop.id = :repairShopId AND i.product.id = :productId " +
-            "AND i.quantity - :consumeQuantity >= 0")
-    int deductQuantityFromInventory(@Param("repairShopId") Long repairShopId, @Param("productId") Long productId, @Param("consumeQuantity") Long consumeQuantity);
 }

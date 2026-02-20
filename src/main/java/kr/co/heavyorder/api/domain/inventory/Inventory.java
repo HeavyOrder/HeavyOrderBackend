@@ -45,4 +45,8 @@ public class Inventory extends BaseTimeEntity {
         this.quantity = quantity;
         this.safetyQuantity = safetyQuantity;
     }
+
+    public void deductQuantity(Long quantity) {
+        this.quantity -= quantity;
+    }
 }
