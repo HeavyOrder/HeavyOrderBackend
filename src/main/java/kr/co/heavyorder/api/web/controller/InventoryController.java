@@ -19,17 +19,17 @@ import java.util.List;
 public class InventoryController {
     private final InventoryService inventoryService;
 
-    @GetMapping()
+    @GetMapping
     public ApiResponse<List<InventoryResponseDTO>> getMyInventories(
             @SessionAttribute(SessionConst.LOGIN_MEMBER)Member member,
             @ModelAttribute InventorySearchDTO searchDTO) {
         return ApiResponse.success(inventoryService.searchMyParts(member.getId(), searchDTO));
     }
 
-    @PatchMapping("")
-    public ApiResponse<Void> deductInventory(
-            @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member, @Valid @RequestBody InventoryConsumeDTO consumeDTO) {
-        inventoryService.deductPartFromMyInventory(member.getId(), consumeDTO);
-        return ApiResponse.success("재고 차감 완료", null);
+    @PatchMapping("/{id}")
+    public ApiResponse<Boolean> deductInventory(
+            @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member, @PathVariable Long id, @Valid @RequestBody InventoryConsumeDTO consumeDTO) {
+        boolean isShortage = inventoryService.deductPartFromMyInventory(member, id, consumeDTO);
+        return ApiResponse.success("재고 차감 완료", isShortage);
     }
 }

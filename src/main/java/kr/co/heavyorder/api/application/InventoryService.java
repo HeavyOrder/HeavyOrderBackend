@@ -1,6 +1,9 @@
 package kr.co.heavyorder.api.application;
 
 import kr.co.heavyorder.api.domain.inventory.Inventory;
+import kr.co.heavyorder.api.domain.member.Member;
+import kr.co.heavyorder.api.exception.ResourceNotFound;
+import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.exception.WrongRequestException;
 import kr.co.heavyorder.api.infra.repository.InventoryRepository;
 import kr.co.heavyorder.api.web.dto.inventory.InventoryConsumeDTO;
@@ -40,15 +43,13 @@ public class InventoryService {
     }
 
     @Transactional
-    public void deletePartFromMyInventory(Long memberId, Long productId) {
-        inventoryRepository.deleteByRepairShopIdAndProductId(memberId, productId);
-    }
-
-    @Transactional
-    public void deductPartFromMyInventory(Long memberId, InventoryConsumeDTO consumeDTO) {
-        int row = inventoryRepository.deductQuantityFromInventory(memberId, consumeDTO.productId(), consumeDTO.consumeQuantity());
-        if (row == 0) {
-            throw new WrongRequestException("재고가 부족하거나 상품이 존재하지 않습니다.");
-        }
+    public boolean deductPartFromMyInventory(Member member, Long productId, InventoryConsumeDTO consumeDTO) {
+        Inventory product = inventoryRepository.findById(productId).orElseThrow(() -> new ResourceNotFound("존재하지 않는 상품입니다."));
+        if (!product.getRepairShop().getId().equals(member.getId()))
+            throw new UnauthorizedException("권한이 없습니다.");
+        if (product.getQuantity() - consumeDTO.consumeQuantity() < 0)
+            throw new WrongRequestException("보유 수량보다 많이 출고할 수 없습니다.");
+        product.deductQuantity(consumeDTO.consumeQuantity());
+        return product.getSafetyQuantity() != null && product.getQuantity() <= product.getSafetyQuantity();
     }
 }
