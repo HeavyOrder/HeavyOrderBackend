@@ -7,10 +7,11 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public record OrderResponseDTO(List<OrderItemResponseDTO> orderedItems, BigDecimal totalAmount, OrderStatus orderStatus,
+public record OrderResponseDTO(Long orderId, String supplierName, List<OrderItemResponseDTO> orderedItems,
+                               BigDecimal totalAmount, OrderStatus orderStatus,
                                String receiverName, String phoneNumber, String address, LocalDateTime orderTime) {
     public static OrderResponseDTO from(PurchaseOrder order) {
         List<OrderItemResponseDTO> items = order.getItems().stream().map(OrderItemResponseDTO::from).toList();
-        return new OrderResponseDTO(items, order.getTotalAmount(), order.getOrderStatus(), order.getReceiverName(), order.getPhoneNumber(), order.getAddress(), order.getCreatedAt());
+        return new OrderResponseDTO(order.getId(), order.getSupplier().getBusinessName(), items, order.getTotalAmount(), order.getOrderStatus(), order.getReceiverName(), order.getPhoneNumber(), order.getAddress(), order.getCreatedAt());
     }
 }
