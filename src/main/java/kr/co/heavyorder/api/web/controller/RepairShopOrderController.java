@@ -8,7 +8,6 @@ import kr.co.heavyorder.api.web.SessionConst;
 import kr.co.heavyorder.api.web.dto.*;
 import kr.co.heavyorder.api.web.dto.order.repairshop.MyOrderListDTO;
 import kr.co.heavyorder.api.web.dto.order.repairshop.OrderDTO;
-import kr.co.heavyorder.api.web.dto.order.repairshop.OrderItemResponseDTO;
 import kr.co.heavyorder.api.web.dto.order.repairshop.OrderResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -23,8 +22,7 @@ public class RepairShopOrderController {
     @PostMapping("/orders")
     public ApiResponse<OrderResponseDTO> orderItems(@Valid @RequestBody OrderDTO orderRequest, @SessionAttribute(SessionConst.LOGIN_MEMBER)Member member) {
         PurchaseOrder order = repairShopOrderService.createOrder(orderRequest, member);
-        List<OrderItemResponseDTO> orderedItems = order.getItems().stream().map(OrderItemResponseDTO::from).toList();
-        return ApiResponse.success(new OrderResponseDTO(orderedItems, order.getTotalAmount(), order.getOrderStatus(), order.getReceiverName(), order.getPhoneNumber(), order.getAddress(), order.getCreatedAt()));
+        return ApiResponse.success(OrderResponseDTO.from(order));
     }
 
     @GetMapping("/orders")
