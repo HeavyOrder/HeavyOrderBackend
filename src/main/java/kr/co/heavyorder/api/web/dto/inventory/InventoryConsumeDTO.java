@@ -1,6 +1,5 @@
 package kr.co.heavyorder.api.web.dto.inventory;
 
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 public record InventoryConsumeDTO(@Positive Long consumeQuantity) {

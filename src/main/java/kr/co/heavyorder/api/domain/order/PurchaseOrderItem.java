@@ -13,7 +13,12 @@ import java.math.BigDecimal;
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@Table(name = "purchase_order_items")
+@Table(
+        name = "purchase_order_items",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_poi_order_product",
+                columnNames = {"order_id", "product_id"}
+        ))
 public class PurchaseOrderItem extends BaseTimeEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

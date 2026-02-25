@@ -3,7 +3,6 @@ package kr.co.heavyorder.api.domain.inventory;
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
 import kr.co.heavyorder.api.domain.member.Member;
-import kr.co.heavyorder.api.domain.member.RepairShop;
 import kr.co.heavyorder.api.domain.product.Product;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -48,5 +47,9 @@ public class Inventory extends BaseTimeEntity {
 
     public void deductQuantity(Long quantity) {
         this.quantity -= quantity;
+    }
+
+    public void addQuantity(Long quantity) {
+        this.quantity += quantity;
     }
 }
