@@ -23,7 +23,7 @@ public class SupplierOrderService {
     private final ApplicationEventPublisher publisher;
 
     public List<SupplierOrderDTO> getAllMyOrder(Long id) {
-        List<PurchaseOrder> myOrders = orderRepository.findBySupplierId(id);
+        List<PurchaseOrder> myOrders = orderRepository.findBySupplierIdOrderByCreatedAtDesc(id);
         return myOrders.stream().map(order -> {
             List<SupplierOrderItemDTO> items = order.getItems().stream().map(orderItem -> new SupplierOrderItemDTO(
                     orderItem.getProduct().getId(),
