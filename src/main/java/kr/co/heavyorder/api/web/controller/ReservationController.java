@@ -27,22 +27,22 @@ public class ReservationController {
 
     @PostMapping
     public ApiResponse<Long> addReservation(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member driver, @Valid @RequestBody ReservationDTO reservationDTO) {
+        checkRoleType(driver, RoleType.DRIVER);
         Long reservationId = reservationService.registryReservation(driver, reservationDTO);
         return ApiResponse.success(reservationId);
     }
 
     @GetMapping("/repair-shop")
     public ApiResponse<List<ReservationShopResponseDTO>> getShopReservationList(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member shop) {
+        checkRoleType(shop, RoleType.REPAIR_SHOP);
         List<ReservationShopResponseDTO> list = reservationService.getShopReservations(shop).stream()
-                .map(r -> {
-                    Member driver = r.getDriver();
-                    return new ReservationShopResponseDTO(r.getId(), driver.getEmail(), driver.getPhoneNumber(), r.getReservationTime(), r.getReservationStatus(), r.getMemo());
-                }).toList();
+                .map(ReservationShopResponseDTO::from).toList();
         return ApiResponse.success(list);
     }
 
     @GetMapping("/repair-shop/{id}")
     public ApiResponse<ReservationShopResponseDTO> getShopReservationDetail(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member shop, @PathVariable Long id) {
+        checkRoleType(shop, RoleType.REPAIR_SHOP);
         Reservation r = reservationService.getReservationById(id);
         if (!r.getRepairShop().getId().equals(shop.getId()))
             throw new UnauthorizedException("조회 권한이 없습니다.");
@@ -57,18 +57,25 @@ public class ReservationController {
         return ApiResponse.success(null);
     }
 
+    @GetMapping("/repair-shop/customers/{driverId}")
+    public ApiResponse<List<ReservationShopResponseDTO>> getShopCustomerReservation(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member shop, @PathVariable Long driverId) {
+        checkRoleType(shop, RoleType.REPAIR_SHOP);
+        List<Reservation> reservations = reservationService.getShopCustomerReservations(shop, driverId);
+        List<ReservationShopResponseDTO> list = reservations.stream().map(ReservationShopResponseDTO::from).toList();
+        return ApiResponse.success(list);
+    }
+
     @GetMapping("/driver")
     public ApiResponse<List<ReservationDriverResponseDTO>> getMyReservations(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member driver) {
+        checkRoleType(driver, RoleType.DRIVER);
         List<ReservationDriverResponseDTO> list = reservationService.getDriverReservations(driver).stream()
-                .map(r -> {
-                    Member shop = r.getRepairShop();
-                    return new ReservationDriverResponseDTO(r.getId(), shop.getBusinessName(), shop.getPhoneNumber(), r.getReservationTime(), r.getReservationStatus(), r.getMemo());
-                }).toList();
+                .map(ReservationDriverResponseDTO::from).toList();
         return ApiResponse.success(list);
     }
 
     @GetMapping("/driver/{id}")
     public ApiResponse<ReservationDriverResponseDTO> getDriverResponseDetail(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member driver, @PathVariable Long id) {
+        checkRoleType(driver, RoleType.DRIVER);
         Reservation r = reservationService.getReservationById(id);
         if (!r.getDriver().getId().equals(driver.getId()))
             throw new UnauthorizedException("조회 권한이 없습니다.");

@@ -35,18 +35,27 @@ public class ReservationService {
         return rs.getId();
     }
 
+    //공업사가 자신의 예약 목록 조회
     public List<Reservation> getShopReservations(Member shop) {
         return reservationRepository.findReservationByRepairShopId(shop.getId());
     }
 
+    //기사가 자신의 예약 목록 조회
     public List<Reservation> getDriverReservations(Member driver) {
         return reservationRepository.findReservationByDriverId(driver.getId());
     }
 
+    //공업사가 특정 고객의 예약 목록 조회
+    public List<Reservation> getShopCustomerReservations(Member shop, Long driverId) {
+        return reservationRepository.findReservationByRepairShopIdAndDriverId(shop.getId(), driverId);
+    }
+
+    //id로 예약 조회
     public Reservation getReservationById(Long id) {
         return reservationRepository.findById(id).orElseThrow(() -> new ResourceNotFound("예약 정보가 존재하지 않습니다."));
     }
 
+    //예약 상태 변경
     public void changeStatusReservation(Long id, ReservationStatus status, Member loginMember) {
         Reservation reservation = reservationRepository.findById(id).orElseThrow(() -> new ResourceNotFound("예약 정보가 존재하지 않습니다."));
         if (loginMember.getRole() == RoleType.REPAIR_SHOP) {
