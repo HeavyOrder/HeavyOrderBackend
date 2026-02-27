@@ -6,6 +6,7 @@ import kr.co.heavyorder.api.domain.order.PurchaseOrder;
 import kr.co.heavyorder.api.domain.order.PurchaseOrderItem;
 import kr.co.heavyorder.api.domain.product.Product;
 import kr.co.heavyorder.api.exception.ResourceNotFound;
+import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.exception.WrongRequestException;
 import kr.co.heavyorder.api.infra.repository.MemberRepository;
 import kr.co.heavyorder.api.infra.repository.ProductRepository;
@@ -54,14 +55,14 @@ public class RepairShopOrderService {
         return orderRepository.save(purchaseOrder);
     }
 
-    public List<MyOrderListDTO> getAllMyOrder(Member buyer) {
-        List<PurchaseOrder> myOrders = orderRepository.findByBuyerId(buyer.getId());
-        return myOrders.stream().map(MyOrderListDTO::from).toList();
+    public List<PurchaseOrder> getAllMyOrder(Member buyer) {
+        return orderRepository.findByBuyerId(buyer.getId());
     }
 
-    public OrderResponseDTO cancelOrder(Long id) {
+    public void cancelOrder(Member member, Long id) {
         PurchaseOrder order = orderRepository.findById(id).orElseThrow(() -> new ResourceNotFound("주문 정보가 없습니다."));
+        if (!order.getBuyer().getId().equals(member.getId()))
+            throw new UnauthorizedException("권한이 없습니다.");
         order.setOrderStatus(OrderStatus.CANCELED);
-        return OrderResponseDTO.from(order);
     }
 }

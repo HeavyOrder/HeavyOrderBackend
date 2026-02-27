@@ -3,6 +3,7 @@ package kr.co.heavyorder.api.web.controller;
 import jakarta.validation.Valid;
 import kr.co.heavyorder.api.application.PartsService;
 import kr.co.heavyorder.api.domain.member.Member;
+import kr.co.heavyorder.api.domain.product.Product;
 import kr.co.heavyorder.api.web.SessionConst;
 import kr.co.heavyorder.api.web.dto.ApiResponse;
 import kr.co.heavyorder.api.web.dto.product.PartDetailResponseDTO;
@@ -22,23 +23,30 @@ public class PartsController {
 
     @GetMapping()
     public ApiResponse<List<PartResponseDTO>> partsList() {
-        return ApiResponse.success(partsService.getAllParts());
+        List<PartResponseDTO> parts = partsService.getAllParts().stream()
+                .map(PartResponseDTO::from)
+                .toList();
+        return ApiResponse.success(parts);
     }
 
     @GetMapping("/search")
     public ApiResponse<List<PartResponseDTO>> searchParts(@ModelAttribute ProductSearchDTO search) {
-        return ApiResponse.success(partsService.searchPart(search));
+        List<PartResponseDTO> parts = partsService.searchPart(search).stream()
+                .map(PartResponseDTO::from)
+                .toList();
+        return ApiResponse.success(parts);
     }
 
     @GetMapping("/{id}")
     public ApiResponse<PartDetailResponseDTO> showPartDetail(@PathVariable Long id) {
-        return ApiResponse.success(partsService.getPartDetailInfo(id));
+        Product part = partsService.getPartDetailInfo(id);
+        return ApiResponse.success(PartDetailResponseDTO.from(part));
     }
 
     @PostMapping()
-    public ApiResponse<PartDetailResponseDTO> registryPart(
+    public ApiResponse<Long> registryPart(
             @RequestBody @Valid PartRegisterDTO partInfo, @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member) {
-        PartDetailResponseDTO savedPart = partsService.registryPart(partInfo, member);
-        return ApiResponse.success("상품이 성공적으로 저장되었습니다.", savedPart);
+        Long partId = partsService.registryPart(partInfo, member);
+        return ApiResponse.success("상품이 성공적으로 저장되었습니다.", partId);
     }
 }
