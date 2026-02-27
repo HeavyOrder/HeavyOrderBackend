@@ -22,29 +22,22 @@ public class PartsService {
     private final ProductRepository productRepository;
     private final MemberRepository memberRepository;
 
-    public List<PartResponseDTO> getAllParts() {
-        return productRepository.findAll()
-                .stream()
-                .map(PartResponseDTO::from)
-                .toList();
+    public List<Product> getAllParts() {
+        return productRepository.findAll();
     }
 
-    public List<PartResponseDTO> searchPart(ProductSearchDTO searchCond) {
-        return productRepository.searchProducts(searchCond.getKeyword(), searchCond.getSupplier())
-                .stream()
-                .map(PartResponseDTO::from)
-                .toList();
+    public List<Product> searchPart(ProductSearchDTO searchCond) {
+        return productRepository.searchProducts(searchCond.getKeyword(), searchCond.getSupplier());
     }
 
-    public PartDetailResponseDTO getPartDetailInfo(Long id) {
-        Product product = productRepository.findById(id).orElseThrow(() -> new NoSuchElementException("존재하지 않는 상품입니다."));
-        return PartDetailResponseDTO.from(product);
+    public Product getPartDetailInfo(Long id) {
+        return productRepository.findById(id).orElseThrow(() -> new NoSuchElementException("존재하지 않는 상품입니다."));
     }
 
     @Transactional
-    public PartDetailResponseDTO registryPart(PartRegisterDTO partInfo, Member member) {
+    public Long registryPart(PartRegisterDTO partInfo, Member member) {
         Product product = new Product(member, partInfo.getName(), partInfo.getDescription(), partInfo.getPrice());
-        productRepository.save(product);
-        return PartDetailResponseDTO.from(product);
+        Product savedProduct = productRepository.save(product);
+        return savedProduct.getId();
     }
 }

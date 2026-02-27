@@ -3,14 +3,17 @@ package kr.co.heavyorder.api.web.controller;
 import kr.co.heavyorder.api.application.SupplierOrderService;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.RoleType;
+import kr.co.heavyorder.api.domain.order.PurchaseOrder;
 import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.web.SessionConst;
 import kr.co.heavyorder.api.web.dto.ApiResponse;
 import kr.co.heavyorder.api.web.dto.order.supplier.ChangeOrderStatusDTO;
 import kr.co.heavyorder.api.web.dto.order.supplier.SupplierOrderDTO;
+import kr.co.heavyorder.api.web.dto.order.supplier.SupplierOrderItemDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -24,7 +27,9 @@ public class SupplierOrderController {
         if (member.getRole() == RoleType.DRIVER || member.getRole() == RoleType.REPAIR_SHOP) {
             throw new UnauthorizedException("접근 권한이 없습니다.");
         }
-        return ApiResponse.success(supplierOrderService.getAllMyOrder(member.getId()));
+        List<SupplierOrderDTO> orders = supplierOrderService.getAllMyOrder(member.getId()).stream()
+                .map(SupplierOrderDTO::from).toList();
+        return ApiResponse.success(orders);
     }
 
     @PatchMapping("/orders")

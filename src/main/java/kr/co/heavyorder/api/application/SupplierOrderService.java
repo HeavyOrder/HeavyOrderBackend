@@ -22,18 +22,8 @@ public class SupplierOrderService {
     private final PurchaseOrderRepository orderRepository;
     private final ApplicationEventPublisher publisher;
 
-    public List<SupplierOrderDTO> getAllMyOrder(Long id) {
-        List<PurchaseOrder> myOrders = orderRepository.findBySupplierIdOrderByCreatedAtDesc(id);
-        return myOrders.stream().map(order -> {
-            List<SupplierOrderItemDTO> items = order.getItems().stream().map(orderItem -> new SupplierOrderItemDTO(
-                    orderItem.getProduct().getId(),
-                    orderItem.getProduct().getName(),
-                    orderItem.getUnitPriceSnapshot(),
-                    orderItem.getQuantity(),
-                    orderItem.getUnitPriceSnapshot().multiply(BigDecimal.valueOf(orderItem.getQuantity()))
-            )).toList();
-            return new SupplierOrderDTO(order.getId(), order.getOrderStatus(), order.getCreatedAt(), order.getReceiverName(), order.getPhoneNumber(), order.getAddress(), items);
-        }).toList();
+    public List<PurchaseOrder> getAllMyOrder(Long id) {
+        return orderRepository.findBySupplierIdOrderByCreatedAtDesc(id);
     }
 
     @Transactional

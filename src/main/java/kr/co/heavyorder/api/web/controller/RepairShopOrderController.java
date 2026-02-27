@@ -27,11 +27,14 @@ public class RepairShopOrderController {
 
     @GetMapping("/orders")
     public ApiResponse<List<MyOrderListDTO>> myOrders(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member member) {
-        return ApiResponse.success(repairShopOrderService.getAllMyOrder(member));
+        List<MyOrderListDTO> orders = repairShopOrderService.getAllMyOrder(member).stream()
+                .map(MyOrderListDTO::from).toList();
+        return ApiResponse.success(orders);
     }
 
     @PatchMapping("/orders/{id}")
-    public ApiResponse<OrderResponseDTO> updateOrderStatus(@PathVariable Long id) {
-        return ApiResponse.success(repairShopOrderService.cancelOrder(id));
+    public ApiResponse<Void> updateOrderStatus(@PathVariable Long id) {
+        repairShopOrderService.cancelOrder(id);
+        return ApiResponse.success(null);
     }
 }
