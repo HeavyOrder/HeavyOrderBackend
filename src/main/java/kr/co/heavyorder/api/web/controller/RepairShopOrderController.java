@@ -33,8 +33,8 @@ public class RepairShopOrderController {
     }
 
     @PatchMapping("/orders/{id}")
-    public ApiResponse<Void> updateOrderStatus(@PathVariable Long id) {
-        repairShopOrderService.cancelOrder(id);
+    public ApiResponse<Void> updateOrderStatus(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member member, @PathVariable Long id) {
+        repairShopOrderService.cancelOrder(member, id);
         return ApiResponse.success(null);
     }
 }

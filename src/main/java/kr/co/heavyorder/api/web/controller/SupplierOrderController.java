@@ -37,7 +37,7 @@ public class SupplierOrderController {
         if (member.getRole() == RoleType.DRIVER || member.getRole() == RoleType.REPAIR_SHOP) {
             throw new UnauthorizedException("접근 권한이 없습니다.");
         }
-        supplierOrderService.changeOrderStatus(statusDTO.orderId(), statusDTO.toStatus());
+        supplierOrderService.changeOrderStatus(member, statusDTO.orderId(), statusDTO.toStatus());
         return ApiResponse.success("상태 변경 완료", null);
     }
 }
