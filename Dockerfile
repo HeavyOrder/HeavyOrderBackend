@@ -9,6 +9,9 @@ COPY gradlew .
 COPY gradle gradle
 COPY build.gradle settings.gradle ./
 RUN chmod +x ./gradlew
+RUN chmod +x gradlew
+# permissions for dos2unix
+RUN chmod +x dos2unix
 
 # 소스코드 복사 전에 의존성만 미리 다운로드 (핵심 기술)
 RUN ./gradlew dependencies --no-daemon
