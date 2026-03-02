@@ -40,7 +40,9 @@ public class SecurityConfig {
         configuration.setAllowedOrigins(Arrays.asList(
             "http://localhost:3000",
             "https://heavyorder.co.kr",
-            "http://heavyorder.co.kr"
+            "http://heavyorder.co.kr",
+            "https://www.heavyorder.co.kr",
+            "http://www.heavyorder.co.kr"
         ));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("*"));
