@@ -11,16 +11,16 @@ import java.math.BigDecimal;
 public class PartDetailResponseDTO extends PartResponseDTO {
     private String description;
 
-    public PartDetailResponseDTO(Long id, String supplier, String name, BigDecimal price, String description) {
-        super(id, supplier, name, price);
+    public PartDetailResponseDTO(Long id, String supplier, String name, BigDecimal price, String imageUrl, String description) {
+        super(id, supplier, name, price, imageUrl);
         this.description = description;
     }
 
-    public static PartDetailResponseDTO of(Long id, String supplier, String name, BigDecimal price, String description) {
-        return new PartDetailResponseDTO(id, supplier, name, price, description);
+    public static PartDetailResponseDTO of(Long id, String supplier, String name, BigDecimal price, String imageUrl, String description) {
+        return new PartDetailResponseDTO(id, supplier, name, price, imageUrl, description);
     }
 
     public static PartDetailResponseDTO from(Product product) {
-        return new PartDetailResponseDTO(product.getId(), product.getSupplier().getBusinessName(), product.getName(), product.getPrice(), product.getDescription());
+        return new PartDetailResponseDTO(product.getId(), product.getSupplier().getBusinessName(), product.getName(), product.getPrice(), product.getImageUrl(), product.getDescription());
     }
 }

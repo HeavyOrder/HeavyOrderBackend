@@ -12,6 +12,9 @@ import kr.co.heavyorder.api.web.dto.product.PartResponseDTO;
 import kr.co.heavyorder.api.web.dto.product.ProductSearchDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 import java.util.List;
 
@@ -48,5 +51,14 @@ public class PartsController {
             @RequestBody @Valid PartRegisterDTO partInfo, @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member) {
         Long partId = partsService.registryPart(partInfo, member);
         return ApiResponse.success("상품이 성공적으로 저장되었습니다.", partId);
+    }
+
+    @PostMapping("/{id}/image")
+    public ApiResponse<String> uploadPartImage(
+            @PathVariable Long id,
+            @RequestParam("image") MultipartFile image,
+            @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member) throws IOException {
+        String imageUrl = partsService.uploadPartImage(id, image, member);
+        return ApiResponse.success("이미지가 성공적으로 업로드되었습니다.", imageUrl);
     }
 }

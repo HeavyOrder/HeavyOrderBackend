@@ -44,21 +44,21 @@ VALUES ('박민수', '010-4444-4444', NULL, 3, NOW(), NOW());
 -- ========================================
 -- 부품 (products) - 부품사1 (HD파워텍)
 -- ========================================
-INSERT INTO products (supplier_id, name, description, price, created_at, updated_at)
-VALUES (4, '브레이카 치즐', '유압 브레이커 끝단 소모품, 직경 68mm', 350000, NOW(), NOW());
+INSERT INTO products (supplier_id, name, description, price, image_url, created_at, updated_at)
+VALUES (4, '브레이카 치즐', '유압 브레이커 끝단 소모품, 직경 68mm', 350000, 'https://res.cloudinary.com/dm87iokak/image/upload/v1773559834/chisel_ovlwcc.avif', NOW(), NOW());
 
-INSERT INTO products (supplier_id, name, description, price, created_at, updated_at)
-VALUES (4, '회전링크', '굴삭기 상부 선회용 스윙 베어링', 1200000, NOW(), NOW());
+INSERT INTO products (supplier_id, name, description, price, image_url, created_at, updated_at)
+VALUES (4, '회전링크', '굴삭기 상부 선회용 스윙 베어링', 1200000, 'https://res.cloudinary.com/dm87iokak/image/upload/v1773559835/rotation_aswrpr.png', NOW(), NOW());
 
-INSERT INTO products (supplier_id, name, description, price, created_at, updated_at)
-VALUES (4, '유압 실린더 씰 키트', '붐 실린더용 씰 키트 (오링 포함)', 180000, NOW(), NOW());
+INSERT INTO products (supplier_id, name, description, price, image_url, created_at, updated_at)
+VALUES (4, '유압 실린더 씰 키트', '붐 실린더용 씰 키트 (오링 포함)', 180000, 'https://res.cloudinary.com/dm87iokak/image/upload/v1773559835/seal_jwgzli.avif', NOW(), NOW());
 
 -- 부품사2 (두산파츠코리아)
-INSERT INTO products (supplier_id, name, description, price, created_at, updated_at)
-VALUES (5, '버킷 투스 세트', '굴삭기 버킷 이빨 6개 세트', 420000, NOW(), NOW());
+INSERT INTO products (supplier_id, name, description, price, image_url, created_at, updated_at)
+VALUES (5, '버킷 투스 세트', '굴삭기 버킷 이빨 6개 세트', 420000, 'https://res.cloudinary.com/dm87iokak/image/upload/v1773559835/tooth_igdvra.jpg', NOW(), NOW());
 
-INSERT INTO products (supplier_id, name, description, price, created_at, updated_at)
-VALUES (5, '트랙 슈', '굴삭기 하부 트랙 패드 (개당)', 85000, NOW(), NOW());
+INSERT INTO products (supplier_id, name, description, price, image_url, created_at, updated_at)
+VALUES (5, '트랙 슈', '굴삭기 하부 트랙 패드 (개당)', 85000, 'https://res.cloudinary.com/dm87iokak/image/upload/v1773559835/trackshoe_lrvjpn.webp', NOW(), NOW());
 
 -- ========================================
 -- 재고 (inventories) - 공업사1 보유 재고
