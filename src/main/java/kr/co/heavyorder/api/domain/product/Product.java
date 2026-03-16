@@ -33,11 +33,18 @@ public class Product extends BaseTimeEntity {
     @Column(nullable = false)
     private BigDecimal price;
 
+    @Column(name = "image_url")
+    private String imageUrl;
+
     @Builder
     public Product(Member supplier, String name, String description, BigDecimal price) {
         this.supplier = supplier;
         this.name = name;
         this.description = description;
         this.price = price;
+    }
+
+    public void updateImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }
