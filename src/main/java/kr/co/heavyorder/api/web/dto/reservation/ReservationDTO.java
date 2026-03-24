@@ -8,4 +8,5 @@ import java.time.LocalDateTime;
 public class ReservationDTO {
     private final Long repairShopId;
     private final LocalDateTime time;
+    private String memo;
 }

@@ -9,4 +9,6 @@ import java.util.List;
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
     @EntityGraph(attributePaths = {"driver", "repairShop"})
     List<Customer> findCustomerByRepairShopId(Long repairShopId);
+
+    boolean existsByRepairShopIdAndDriverId(Long repairShopId, Long driverId);
 }
