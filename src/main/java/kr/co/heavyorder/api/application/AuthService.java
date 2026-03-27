@@ -3,7 +3,6 @@ package kr.co.heavyorder.api.application;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.RoleType;
 import kr.co.heavyorder.api.exception.DuplicateEmailException;
-import kr.co.heavyorder.api.exception.ResourceNotFound;
 import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.infra.repository.MemberRepository;
 import kr.co.heavyorder.api.web.dto.*;
@@ -18,24 +17,49 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class MemberService {
+public class AuthService {
     private final MemberRepository memberRepository;
 
     public Member signUpMachineDriver(MachineDriverDTO driver) {
         checkExistEmail(driver);
-        Member member = new Member(driver.getEmail(), driver.getPassword(), RoleType.DRIVER, driver.getPhoneNumber(), null, null, null);
+        Member member = Member.builder()
+                .email(driver.getEmail())
+                .password(driver.getPassword())
+                .role(RoleType.DRIVER)
+                .phoneNumber(driver.getPhoneNumber())
+                .latitude(driver.getLatitude())
+                .longitude(driver.getLongitude())
+                .build();
         return memberRepository.save(member);
     }
 
     public Member signUpRepairShop(RepairShopDTO repairShop) {
         checkExistEmail(repairShop);
-        Member member = new Member(repairShop.getEmail(), repairShop.getPassword(), RoleType.REPAIR_SHOP, repairShop.getPhoneNumber(), repairShop.getBusinessName(), repairShop.getBusinessNumber(), repairShop.getAddress());
+        Member member = Member.builder()
+                .email(repairShop.getEmail())
+                .password(repairShop.getPassword())
+                .role(RoleType.REPAIR_SHOP)
+                .phoneNumber(repairShop.getPhoneNumber())
+                .businessName(repairShop.getBusinessName())
+                .businessNumber(repairShop.getBusinessNumber())
+                .address(repairShop.getAddress())
+                .latitude(repairShop.getLatitude())
+                .longitude(repairShop.getLongitude())
+                .build();
         return memberRepository.save(member);
     }
 
     public Member signUpSupplierCompany(SupplierCompanyDTO supplierCompany) {
         checkExistEmail(supplierCompany);
-        Member member = new Member(supplierCompany.getEmail(), supplierCompany.getPassword(), RoleType.SUPPLIER, supplierCompany.getPhoneNumber(), supplierCompany.getBusinessName(), supplierCompany.getBusinessNumber(), supplierCompany.getAddress());
+        Member member = Member.builder()
+                .email(supplierCompany.getEmail())
+                .password(supplierCompany.getPassword())
+                .role(RoleType.SUPPLIER)
+                .phoneNumber(supplierCompany.getPhoneNumber())
+                .businessName(supplierCompany.getBusinessName())
+                .businessNumber(supplierCompany.getBusinessNumber())
+                .address(supplierCompany.getAddress())
+                .build();
         return memberRepository.save(member);
     }
 
@@ -47,10 +71,6 @@ public class MemberService {
             throw new UnauthorizedException("이메일이나 비밀번호가 올바르지 않습니다.");
         }
         return member;
-    }
-
-    public Member findMemberById(Long id) {
-        return memberRepository.findById(id).orElseThrow(() -> new ResourceNotFound("존재하지 않는 회원입니다."));
     }
 
     private void checkExistEmail(MemberDTO dto) {

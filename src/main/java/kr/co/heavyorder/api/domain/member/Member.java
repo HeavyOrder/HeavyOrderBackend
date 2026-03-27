@@ -39,8 +39,12 @@ public class Member extends BaseTimeEntity {
 
     private String address;
 
+    private Double latitude;
+
+    private Double longitude;
+
     @Builder
-    public Member(String email, String password, RoleType role, String phoneNumber, String businessName, String businessNumber, String address) {
+    public Member(String email, String password, RoleType role, String phoneNumber, String businessName, String businessNumber, String address, Double latitude, Double longitude) {
         this.email = email;
         this.password = password;
         this.role = role;
@@ -48,5 +52,7 @@ public class Member extends BaseTimeEntity {
         this.businessName = businessName;
         this.businessNumber = businessNumber;
         this.address = address;
+        this.latitude = latitude;
+        this.longitude = longitude;
     }
 }

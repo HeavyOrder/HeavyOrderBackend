@@ -93,6 +93,31 @@ INSERT INTO purchase_order_items (order_id, product_id, quantity, unit_price_sna
 VALUES (2, 5, 4, 85000, NOW(), NOW());
 
 -- ========================================
+-- 위치 정보 업데이트 (공업사, 기사)
+-- ========================================
+UPDATE members SET latitude = 37.2748, longitude = 127.4447 WHERE email = 'shop1@test.com';
+UPDATE members SET latitude = 37.0588, longitude = 127.0636 WHERE email = 'shop2@test.com';
+UPDATE members SET latitude = 37.2411, longitude = 127.1775 WHERE email = 'driver1@test.com';
+
+-- 공업사3 추가 (수원 - 슬롯 다양성 테스트용)
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
+VALUES ('shop3@test.com', '1234', 'REPAIR_SHOP', '010-1111-3333', '수원중장비센터', '111-33-33333', '경기도 수원시 영통구 산업로 99');
+UPDATE members SET latitude = 37.2636, longitude = 127.0286 WHERE email = 'shop3@test.com';
+
+-- 서울 공업사 추가
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
+VALUES ('shop4@test.com', '1234', 'REPAIR_SHOP', '010-1111-4444', '강남중장비정비', '111-44-44444', '서울시 강남구 테헤란로 101');
+UPDATE members SET latitude = 37.5172, longitude = 127.0473 WHERE email = 'shop4@test.com';
+
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
+VALUES ('shop5@test.com', '1234', 'REPAIR_SHOP', '010-1111-5555', '영등포중장비서비스', '111-55-55555', '서울시 영등포구 영등포로 55');
+UPDATE members SET latitude = 37.5264, longitude = 126.8963 WHERE email = 'shop5@test.com';
+
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
+VALUES ('shop6@test.com', '1234', 'REPAIR_SHOP', '010-1111-6666', '노원중장비정비소', '111-66-66666', '서울시 노원구 노원로 200');
+UPDATE members SET latitude = 37.6543, longitude = 127.0565 WHERE email = 'shop6@test.com';
+
+-- ========================================
 -- 예약 (reservations) - 장비기사(6) → 공업사
 -- ========================================
 INSERT INTO reservations (driver_id, shop_id, reservation_time, reservation_status, memo, created_at, updated_at)
@@ -103,3 +128,13 @@ VALUES (6, 3, '2026-02-21 14:00:00', 'APPROVED', '회전링크 이상 소음 점
 
 INSERT INTO reservations (driver_id, shop_id, reservation_time, reservation_status, memo, created_at, updated_at)
 VALUES (6, 2, '2026-02-19 09:00:00', 'COMPLETED', '버킷 투스 교체 완료', NOW(), NOW());
+
+-- 슬롯 조회 테스트용 (오늘 날짜 - 10:00/14:00 불가, 11:00 CANCELED라 가능)
+INSERT INTO reservations (driver_id, shop_id, reservation_time, reservation_status, memo, created_at, updated_at)
+VALUES (6, 2, '2026-03-19 10:00:00', 'PENDING', '엔진오일 점검 요청', NOW(), NOW());
+
+INSERT INTO reservations (driver_id, shop_id, reservation_time, reservation_status, memo, created_at, updated_at)
+VALUES (6, 2, '2026-03-19 14:00:00', 'APPROVED', '유압 실린더 점검', NOW(), NOW());
+
+INSERT INTO reservations (driver_id, shop_id, reservation_time, reservation_status, memo, created_at, updated_at)
+VALUES (6, 2, '2026-03-19 11:00:00', 'CANCELED', '취소된 예약 - 슬롯 재오픈 확인용', NOW(), NOW());

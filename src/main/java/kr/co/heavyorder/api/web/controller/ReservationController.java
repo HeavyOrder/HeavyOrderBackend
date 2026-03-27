@@ -15,7 +15,10 @@ import kr.co.heavyorder.api.web.dto.reservation.ReservationDTO;
 import kr.co.heavyorder.api.web.dto.reservation.ReservationDriverResponseDTO;
 import kr.co.heavyorder.api.web.dto.reservation.ReservationShopResponseDTO;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
 
 import java.util.List;
 
@@ -33,11 +36,15 @@ public class ReservationController {
     }
 
     @GetMapping("/repair-shop")
-    public ApiResponse<List<ReservationShopResponseDTO>> getShopReservationList(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member shop) {
+    public ApiResponse<List<ReservationShopResponseDTO>> getShopReservationList(
+            @SessionAttribute(SessionConst.LOGIN_MEMBER) Member shop,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
+    ) {
         checkRoleType(shop, RoleType.REPAIR_SHOP);
-        List<ReservationShopResponseDTO> list = reservationService.getShopReservations(shop).stream()
-                .map(ReservationShopResponseDTO::from).toList();
-        return ApiResponse.success(list);
+        List<Reservation> reservations = date != null
+                ? reservationService.getShopReservationsByDate(shop, date)
+                : reservationService.getShopReservations(shop);
+        return ApiResponse.success(reservations.stream().map(ReservationShopResponseDTO::from).toList());
     }
 
     @GetMapping("/repair-shop/{id}")

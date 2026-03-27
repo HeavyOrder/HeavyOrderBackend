@@ -1,5 +1,6 @@
 package kr.co.heavyorder.api.application;
 
+import kr.co.heavyorder.api.domain.event.ReservationCompletedEvent;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.RoleType;
 import kr.co.heavyorder.api.domain.reservation.Reservation;
@@ -11,9 +12,12 @@ import kr.co.heavyorder.api.infra.repository.MemberRepository;
 import kr.co.heavyorder.api.infra.repository.ReservationRepository;
 import kr.co.heavyorder.api.web.dto.reservation.ReservationDTO;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -22,14 +26,25 @@ import java.util.List;
 public class ReservationService {
     private final ReservationRepository reservationRepository;
     private final MemberRepository memberRepository;
+    private final ApplicationEventPublisher publisher;
 
     public Long registryReservation(Member driver, ReservationDTO reservation) {
-        Member repairShop = memberRepository.findById(reservation.getRepairShopId()).orElseThrow(() -> new ResourceNotFound("공업사 정보가 없습니다."));
+        Member repairShop = memberRepository.findById(reservation.getRepairShopId())
+                .orElseThrow(() -> new ResourceNotFound("공업사 정보가 없습니다."));
+
+        boolean isDuplicate = reservationRepository.existsByRepairShopIdAndReservationTimeAndReservationStatusIn(
+                repairShop.getId(), reservation.getTime(),
+                List.of(ReservationStatus.PENDING, ReservationStatus.APPROVED)
+        );
+        if (isDuplicate)
+            throw new WrongRequestException("해당 시간대는 이미 예약이 있습니다.");
+
         Reservation rs = Reservation.builder()
                 .reservationTime(reservation.getTime())
                 .reservationStatus(ReservationStatus.PENDING)
                 .driver(driver)
                 .repairShop(repairShop)
+                .memo(reservation.getMemo())
                 .build();
         reservationRepository.save(rs);
         return rs.getId();
@@ -55,6 +70,14 @@ public class ReservationService {
         return reservationRepository.findById(id).orElseThrow(() -> new ResourceNotFound("예약 정보가 존재하지 않습니다."));
     }
 
+    //공업사가 날짜별 예약 목록 조회
+    @Transactional(readOnly = true)
+    public List<Reservation> getShopReservationsByDate(Member shop, LocalDate date) {
+        LocalDateTime start = date.atStartOfDay();
+        LocalDateTime end = date.atTime(23, 59, 59);
+        return reservationRepository.findByRepairShopIdAndReservationTimeBetween(shop.getId(), start, end);
+    }
+
     //예약 상태 변경
     public void changeStatusReservation(Long id, ReservationStatus status, Member loginMember) {
         Reservation reservation = reservationRepository.findById(id).orElseThrow(() -> new ResourceNotFound("예약 정보가 존재하지 않습니다."));
@@ -69,5 +92,8 @@ public class ReservationService {
         if (curStatus == ReservationStatus.COMPLETED || curStatus == ReservationStatus.CANCELED)
             throw new WrongRequestException("이미 완료되었거나 취소된 주문이라 변경 불가능합니다.");
         reservation.updateReservationStatus(status);
+        if (status == ReservationStatus.COMPLETED) {
+            publisher.publishEvent(new ReservationCompletedEvent(reservation));
+        }
     }
 }

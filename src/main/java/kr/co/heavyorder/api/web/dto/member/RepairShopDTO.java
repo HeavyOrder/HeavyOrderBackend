@@ -1,6 +1,7 @@
 package kr.co.heavyorder.api.web.dto.member;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -13,4 +14,8 @@ public class RepairShopDTO extends MemberDTO {
     private String businessNumber;
     @NotBlank
     private String address;
+    @NotNull
+    private Double latitude;
+    @NotNull
+    private Double longitude;
 }
