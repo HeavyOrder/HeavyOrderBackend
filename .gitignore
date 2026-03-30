@@ -44,6 +44,9 @@ out/
 ### Claude ###
 CLAUDE.md
 
+### Firebase ###
+src/main/resources/firebase-service-account.json
+
 ### iCloud duplicates ###
 *\ 2
 *\ 2.*
