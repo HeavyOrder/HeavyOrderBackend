@@ -28,7 +28,7 @@ public class CustomerController {
     @GetMapping("/customer")
     public ApiResponse<List<CustomerResponseDTO>> getMyCustomerList(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member repairShop) {
         List<CustomerResponseDTO> list = customerService.getAllMyCustomer(repairShop.getId()).stream()
-                .map(customer -> new CustomerResponseDTO(customer.getId(), customer.getName(), customer.getPhoneNumber()))
+                .map(CustomerResponseDTO::from)
                 .toList();
         return ApiResponse.success(list);
     }
@@ -36,7 +36,7 @@ public class CustomerController {
     @GetMapping("/customer/{id}")
     public ApiResponse<CustomerResponseDTO> getMyCustomer(@SessionAttribute(SessionConst.LOGIN_MEMBER) Member repairShop, @PathVariable Long id) {
         Customer customer = customerService.findCustomer(repairShop, id);
-        return ApiResponse.success(new CustomerResponseDTO(customer.getId(), customer.getName(), customer.getPhoneNumber()));
+        return ApiResponse.success(CustomerResponseDTO.from(customer));
     }
 
     @PutMapping("/customer/{id}")
