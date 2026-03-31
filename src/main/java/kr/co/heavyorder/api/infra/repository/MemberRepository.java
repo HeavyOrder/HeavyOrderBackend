@@ -11,4 +11,7 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     Optional<Member> findByEmail(String email);
     boolean existsByEmail(String email);
     List<Member> findByRole(RoleType role);
+    Optional<Member> findByEmailAndDeletedFalse(String email);
+    boolean existsByEmailAndDeletedFalse(String email);
+    List<Member> findByRoleAndDeletedFalse(RoleType role);
 }

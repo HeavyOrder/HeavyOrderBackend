@@ -6,6 +6,7 @@ import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
 import kr.co.heavyorder.api.domain.reservation.Reservation;
 import lombok.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -42,6 +43,24 @@ public class Member extends BaseTimeEntity {
     private Double latitude;
 
     private Double longitude;
+
+    @Column(nullable = false)
+    private boolean deleted = false;
+
+    private LocalDateTime deletedAt;
+
+    public void withdraw() {
+        this.deleted = true;
+        this.deletedAt = LocalDateTime.now();
+        this.email = "deleted_" + this.id + "@withdrawn";
+        this.password = "WITHDRAWN";
+        this.phoneNumber = "000-0000-0000";
+        this.businessName = null;
+        this.businessNumber = null;
+        this.address = null;
+        this.latitude = null;
+        this.longitude = null;
+    }
 
     @Builder
     public Member(String email, String password, RoleType role, String phoneNumber, String businessName, String businessNumber, String address, Double latitude, Double longitude) {

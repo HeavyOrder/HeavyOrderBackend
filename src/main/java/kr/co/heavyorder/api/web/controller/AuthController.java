@@ -47,4 +47,13 @@ public class AuthController {
     public void logout(HttpServletRequest request) {
         request.getSession().invalidate();  // 세션 무효화
     }
+
+    @DeleteMapping("/account")
+    public ApiResponse<Void> deleteAccount(
+            @SessionAttribute(SessionConst.LOGIN_MEMBER) Member member,
+            HttpServletRequest request) {
+        authService.deleteAccount(member);
+        request.getSession().invalidate();
+        return ApiResponse.success("회원 탈퇴가 완료되었습니다.", null);
+    }
 }
