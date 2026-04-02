@@ -11,8 +11,6 @@ public class RepairShopDTO extends MemberDTO {
     @NotBlank
     private String businessName;
     @NotBlank
-    private String businessNumber;
-    @NotBlank
     private String address;
     @NotNull
     private Double latitude;

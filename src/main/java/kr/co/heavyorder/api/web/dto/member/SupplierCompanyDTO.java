@@ -10,7 +10,5 @@ public class SupplierCompanyDTO extends MemberDTO {
     @NotBlank
     private String businessName;
     @NotBlank
-    private String businessNumber;
-    @NotBlank
     private String address;
 }

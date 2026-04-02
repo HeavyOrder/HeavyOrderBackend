@@ -13,6 +13,7 @@ import kr.co.heavyorder.api.web.dto.member.MemberDTO;
 import kr.co.heavyorder.api.web.dto.member.RepairShopDTO;
 import kr.co.heavyorder.api.web.dto.member.SupplierCompanyDTO;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,12 +23,13 @@ import org.springframework.transaction.annotation.Transactional;
 public class AuthService {
     private final MemberRepository memberRepository;
     private final PushTokenRepository pushTokenRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public Member signUpMachineDriver(MachineDriverDTO driver) {
         checkExistEmail(driver);
         Member member = Member.builder()
                 .email(driver.getEmail())
-                .password(driver.getPassword())
+                .password(passwordEncoder.encode(driver.getPassword()))
                 .role(RoleType.DRIVER)
                 .phoneNumber(driver.getPhoneNumber())
                 .latitude(driver.getLatitude())
@@ -40,11 +42,10 @@ public class AuthService {
         checkExistEmail(repairShop);
         Member member = Member.builder()
                 .email(repairShop.getEmail())
-                .password(repairShop.getPassword())
+                .password(passwordEncoder.encode(repairShop.getPassword()))
                 .role(RoleType.REPAIR_SHOP)
                 .phoneNumber(repairShop.getPhoneNumber())
                 .businessName(repairShop.getBusinessName())
-                .businessNumber(repairShop.getBusinessNumber())
                 .address(repairShop.getAddress())
                 .latitude(repairShop.getLatitude())
                 .longitude(repairShop.getLongitude())
@@ -56,11 +57,10 @@ public class AuthService {
         checkExistEmail(supplierCompany);
         Member member = Member.builder()
                 .email(supplierCompany.getEmail())
-                .password(supplierCompany.getPassword())
+                .password(passwordEncoder.encode(supplierCompany.getPassword()))
                 .role(RoleType.SUPPLIER)
                 .phoneNumber(supplierCompany.getPhoneNumber())
                 .businessName(supplierCompany.getBusinessName())
-                .businessNumber(supplierCompany.getBusinessNumber())
                 .address(supplierCompany.getAddress())
                 .build();
         return memberRepository.save(member);
@@ -70,7 +70,7 @@ public class AuthService {
     public Member login(LoginDTO loginDTO) {
         Member member = memberRepository.findByEmail(loginDTO.getEmail()).orElse(null);
         // email 검증
-        if (member == null || !loginDTO.getPassword().equals(member.getPassword())) {
+        if (member == null || !passwordEncoder.matches(loginDTO.getPassword(), member.getPassword())) {
             throw new UnauthorizedException("이메일이나 비밀번호가 올바르지 않습니다.");
         }
         if (member.isDeleted()) {
