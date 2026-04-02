@@ -32,7 +32,7 @@ public class DriverService {
     private final ReservationRepository reservationRepository;
 
     public List<RepairShopListResponseDTO> findNearbyRepairShops(double lat, double lng, double radiusKm) {
-        return memberRepository.findByRole(RoleType.REPAIR_SHOP).stream()
+        return memberRepository.findByRoleAndDeletedFalse(RoleType.REPAIR_SHOP).stream()
                 .filter(shop -> shop.getLatitude() != null && shop.getLongitude() != null)
                 .map(shop -> Map.entry(shop, GeoUtils.calculateDistance(lat, lng, shop.getLatitude(), shop.getLongitude())))
                 .filter(e -> e.getValue() <= radiusKm)
@@ -43,6 +43,7 @@ public class DriverService {
 
     public RepairShopDetailResponseDTO getRepairShopDetail(Long shopId) {
         Member shop = memberRepository.findById(shopId)
+                .filter(m -> !m.isDeleted())
                 .orElseThrow(() -> new ResourceNotFound("공업사 정보가 없습니다."));
         if (shop.getRole() != RoleType.REPAIR_SHOP)
             throw new ResourceNotFound("공업사 정보가 없습니다.");
@@ -53,6 +54,7 @@ public class DriverService {
     // PENDING/APPROVED 상태 예약만 불가 처리, CANCELED는 슬롯 재오픈
     public List<AvailableSlotResponseDTO> getAvailableSlots(Long shopId, LocalDate date) {
         Member shop = memberRepository.findById(shopId)
+                .filter(m -> !m.isDeleted())
                 .orElseThrow(() -> new ResourceNotFound("공업사 정보가 없습니다."));
         if (shop.getRole() != RoleType.REPAIR_SHOP)
             throw new ResourceNotFound("공업사 정보가 없습니다.");

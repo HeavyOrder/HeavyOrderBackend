@@ -2,28 +2,28 @@
 -- 회원 (members)
 -- ========================================
 -- 1: 관리자
-INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
-VALUES ('admin@test.com', '1234', 'ADMIN', '010-0000-0000', '관리자', '000-00-00000', '서울시 중구');
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('admin@test.com', '1234', 'ADMIN', '010-0000-0000', '관리자', '000-00-00000', '서울시 중구', false);
 
 -- 2: 공업사1
-INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
-VALUES ('shop1@test.com', '1234', 'REPAIR_SHOP', '010-1111-1111', '한국중장비정비', '111-11-11111', '경기도 이천시 중장비로 12');
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('shop1@test.com', '1234', 'REPAIR_SHOP', '010-1111-1111', '한국중장비정비', '111-11-11111', '경기도 이천시 중장비로 12', false);
 
 -- 3: 공업사2
-INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
-VALUES ('shop2@test.com', '1234', 'REPAIR_SHOP', '010-1111-2222', '대림중장비서비스', '111-22-22222', '경기도 평택시 산업단지로 35');
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('shop2@test.com', '1234', 'REPAIR_SHOP', '010-1111-2222', '대림중장비서비스', '111-22-22222', '경기도 평택시 산업단지로 35', false);
 
 -- 4: 부품사1
-INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
-VALUES ('supplier1@test.com', '1234', 'SUPPLIER', '010-2222-1111', 'HD파워텍', '222-11-11111', '경기도 화성시 남양읍 부품로 5');
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('supplier1@test.com', '1234', 'SUPPLIER', '010-2222-1111', 'HD파워텍', '222-11-11111', '경기도 화성시 남양읍 부품로 5', false);
 
 -- 5: 부품사2
-INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
-VALUES ('supplier2@test.com', '1234', 'SUPPLIER', '010-2222-2222', '두산파츠코리아', '222-22-22222', '인천광역시 연수구 공단로 88');
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('supplier2@test.com', '1234', 'SUPPLIER', '010-2222-2222', '두산파츠코리아', '222-22-22222', '인천광역시 연수구 공단로 88', false);
 
 -- 6: 장비기사
-INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
-VALUES ('driver1@test.com', '1234', 'DRIVER', '010-3333-1111', NULL, NULL, NULL);
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('driver1@test.com', '1234', 'DRIVER', '010-3333-1111', NULL, NULL, NULL, false);
 
 -- ========================================
 -- 고객 (customers) - 공업사1 소속
@@ -100,22 +100,39 @@ UPDATE members SET latitude = 37.0588, longitude = 127.0636 WHERE email = 'shop2
 UPDATE members SET latitude = 37.2411, longitude = 127.1775 WHERE email = 'driver1@test.com';
 
 -- 공업사3 추가 (수원 - 슬롯 다양성 테스트용)
-INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
-VALUES ('shop3@test.com', '1234', 'REPAIR_SHOP', '010-1111-3333', '수원중장비센터', '111-33-33333', '경기도 수원시 영통구 산업로 99');
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('shop3@test.com', '1234', 'REPAIR_SHOP', '010-1111-3333', '수원중장비센터', '111-33-33333', '경기도 수원시 영통구 산업로 99', false);
 UPDATE members SET latitude = 37.2636, longitude = 127.0286 WHERE email = 'shop3@test.com';
 
 -- 서울 공업사 추가
-INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
-VALUES ('shop4@test.com', '1234', 'REPAIR_SHOP', '010-1111-4444', '강남중장비정비', '111-44-44444', '서울시 강남구 테헤란로 101');
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('shop4@test.com', '1234', 'REPAIR_SHOP', '010-1111-4444', '강남중장비정비', '111-44-44444', '서울시 강남구 테헤란로 101', false);
 UPDATE members SET latitude = 37.5172, longitude = 127.0473 WHERE email = 'shop4@test.com';
 
-INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
-VALUES ('shop5@test.com', '1234', 'REPAIR_SHOP', '010-1111-5555', '영등포중장비서비스', '111-55-55555', '서울시 영등포구 영등포로 55');
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('shop5@test.com', '1234', 'REPAIR_SHOP', '010-1111-5555', '영등포중장비서비스', '111-55-55555', '서울시 영등포구 영등포로 55', false);
 UPDATE members SET latitude = 37.5264, longitude = 126.8963 WHERE email = 'shop5@test.com';
 
-INSERT INTO members (email, password, role, phone_number, business_name, business_number, address)
-VALUES ('shop6@test.com', '1234', 'REPAIR_SHOP', '010-1111-6666', '노원중장비정비소', '111-66-66666', '서울시 노원구 노원로 200');
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('shop6@test.com', '1234', 'REPAIR_SHOP', '010-1111-6666', '노원중장비정비소', '111-66-66666', '서울시 노원구 노원로 200', false);
 UPDATE members SET latitude = 37.6543, longitude = 127.0565 WHERE email = 'shop6@test.com';
+
+-- 영동지방 공업사 추가
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('shop7@test.com', '1234', 'REPAIR_SHOP', '010-1111-7777', '강릉중장비정비', '111-77-77777', '강원도 강릉시 경강로 2100', false);
+UPDATE members SET latitude = 37.7519, longitude = 128.8760 WHERE email = 'shop7@test.com';
+
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('shop8@test.com', '1234', 'REPAIR_SHOP', '010-1111-8888', '강릉산업장비서비스', '111-88-88888', '강원도 강릉시 하슬라로 140', false);
+UPDATE members SET latitude = 37.7636, longitude = 128.9019 WHERE email = 'shop8@test.com';
+
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('shop9@test.com', '1234', 'REPAIR_SHOP', '010-1111-9999', '동해중장비센터', '111-99-99999', '강원도 동해시 천곡로 77', false);
+UPDATE members SET latitude = 37.5247, longitude = 129.1143 WHERE email = 'shop9@test.com';
+
+INSERT INTO members (email, password, role, phone_number, business_name, business_number, address, deleted)
+VALUES ('shop10@test.com', '1234', 'REPAIR_SHOP', '010-1112-1010', '속초중장비정비소', '112-10-10101', '강원도 속초시 중앙로 183', false);
+UPDATE members SET latitude = 38.2070, longitude = 128.5918 WHERE email = 'shop10@test.com';
 
 -- ========================================
 -- 예약 (reservations) - 장비기사(6) → 공업사

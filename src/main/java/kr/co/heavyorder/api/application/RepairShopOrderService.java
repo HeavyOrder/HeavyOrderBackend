@@ -46,7 +46,9 @@ public class RepairShopOrderService {
             totalPrice = totalPrice.add(product.getPrice().multiply(BigDecimal.valueOf(itemInfo.getQuantity())));
         }
 
-        Member supplier = memberRepository.findById(supplierId).orElseThrow(() -> new ResourceNotFound("공급자 정보가 없습니다."));
+        Member supplier = memberRepository.findById(supplierId)
+                .filter(m -> !m.isDeleted())
+                .orElseThrow(() -> new ResourceNotFound("공급자 정보가 없습니다."));
         PurchaseOrder purchaseOrder = PurchaseOrder.builder()
                 .buyer(buyer).supplier(supplier).totalAmount(totalPrice).orderStatus(OrderStatus.PENDING)
                 .receiverName(orderRequest.getReceiverName()).phoneNumber(orderRequest.getPhoneNumber()).address(orderRequest.getAddress()).build();

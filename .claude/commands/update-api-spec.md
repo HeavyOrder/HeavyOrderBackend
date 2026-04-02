@@ -4,7 +4,7 @@
 
 1. 변경 파일 감지: `git diff --name-only main` 또는 `git diff --name-only HEAD`로 변경된 파일 중 컨트롤러(`*Controller.java`)와 DTO(`*DTO.java`, `*Request.java`, `*Response.java`) 파일만 추린다.
 2. 변경된 파일만 읽기: 감지된 컨트롤러/DTO 파일의 내용을 읽는다.
-3. 현재 API_SPEC.md 읽기: `/Users/choiseunghun/Desktop/SeungHun/HeavyOrder/HeavyOrderFrontend/API_SPEC.md` 파일을 읽는다.
+3. 현재 API_SPEC.md 읽기: `/Users/choiseunghun/Developer/SeungHun/HeavyOrder/HeavyOrderFrontend/API_SPEC.md` 파일을 읽는다.
 4. 변경사항 파악: 변경된 컨트롤러/DTO와 API_SPEC.md를 비교하여 불일치하는 부분을 찾는다.
 5. API_SPEC.md 업데이트: 변경이 필요한 부분만 수정한다. 기존 문서 형식과 구조를 유지한다.
 
