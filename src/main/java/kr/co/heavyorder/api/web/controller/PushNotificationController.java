@@ -7,9 +7,11 @@ import kr.co.heavyorder.api.web.SessionConst;
 import kr.co.heavyorder.api.web.dto.ApiResponse;
 import kr.co.heavyorder.api.web.dto.PushNotificationDTO;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@Profile("!test")
 @RequiredArgsConstructor
 @RequestMapping("/push/token")
 public class PushNotificationController {
