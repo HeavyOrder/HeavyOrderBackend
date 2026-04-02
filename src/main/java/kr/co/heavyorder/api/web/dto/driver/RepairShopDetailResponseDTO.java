@@ -5,7 +5,6 @@ import kr.co.heavyorder.api.domain.member.Member;
 public record RepairShopDetailResponseDTO(
         Long id,
         String businessName,
-        String businessNumber,
         String address,
         String phoneNumber,
         Double latitude,
@@ -15,7 +14,6 @@ public record RepairShopDetailResponseDTO(
         return new RepairShopDetailResponseDTO(
                 shop.getId(),
                 shop.getBusinessName(),
-                shop.getBusinessNumber(),
                 shop.getAddress(),
                 shop.getPhoneNumber(),
                 shop.getLatitude(),
