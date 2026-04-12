@@ -1,6 +1,7 @@
 package kr.co.heavyorder.api.application;
 
 import kr.co.heavyorder.api.domain.event.ReservationCompletedEvent;
+import kr.co.heavyorder.api.domain.event.ReservationCreatedEvent;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.RoleType;
 import kr.co.heavyorder.api.domain.reservation.Reservation;
@@ -47,6 +48,10 @@ public class ReservationService {
                 .memo(reservation.getMemo())
                 .build();
         reservationRepository.save(rs);
+
+        // 공업사에게 새 예약 알림 (PushNotificationService가 이벤트 리스닝)
+        publisher.publishEvent(new ReservationCreatedEvent(rs));
+
         return rs.getId();
     }
 
