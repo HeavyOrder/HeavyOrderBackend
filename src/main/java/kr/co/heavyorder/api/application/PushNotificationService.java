@@ -6,10 +6,13 @@ import com.google.firebase.messaging.Message;
 import com.google.firebase.messaging.Notification;
 import kr.co.heavyorder.api.domain.PushToken;
 import kr.co.heavyorder.api.domain.PushTokenRepository;
+import kr.co.heavyorder.api.domain.event.ReservationCreatedEvent;
 import kr.co.heavyorder.api.domain.member.Member;
+import kr.co.heavyorder.api.domain.reservation.Reservation;
 import kr.co.heavyorder.api.web.dto.PushNotificationDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,6 +41,19 @@ public class PushNotificationService {
     @Transactional
     public void removePushToken(Member member, String token) {
         pushTokenRepository.deleteByMemberIdAndToken(member.getId(), token);
+    }
+
+    @Transactional
+    @EventListener(ReservationCreatedEvent.class)
+    public void handleReservationCreated(ReservationCreatedEvent event) {
+        Reservation reservation = event.reservation();
+        Member repairShop = reservation.getRepairShop();
+        Member driver = reservation.getDriver();
+        sendNotification(
+                repairShop.getId(),
+                "새 예약 요청",
+                driver.getPhoneNumber() + "님이 예약을 요청했습니다."
+        );
     }
 
     @Transactional
