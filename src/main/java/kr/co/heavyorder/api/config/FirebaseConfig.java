@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
+import org.springframework.core.io.ClassPathResource;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -18,19 +19,27 @@ import java.nio.charset.StandardCharsets;
 @Profile("!test")
 public class FirebaseConfig {
 
-    @Value("${FIREBASE_SERVICE_ACCOUNT_JSON}")
+    private static final String LOCAL_CREDENTIALS_FILE = "firebase-service-account.json";
+
+    @Value("${FIREBASE_SERVICE_ACCOUNT_JSON:}")
     private String serviceAccountJson;
 
     @Bean
     public FirebaseMessaging firebaseMessaging() throws IOException {
         if (FirebaseApp.getApps().isEmpty()) {
-            InputStream serviceAccount = new ByteArrayInputStream(
-                    serviceAccountJson.getBytes(StandardCharsets.UTF_8));
+            InputStream serviceAccount = resolveCredentialsStream();
             FirebaseOptions options = FirebaseOptions.builder()
                     .setCredentials(GoogleCredentials.fromStream(serviceAccount))
                     .build();
             FirebaseApp.initializeApp(options);
         }
         return FirebaseMessaging.getInstance();
+    }
+
+    private InputStream resolveCredentialsStream() throws IOException {
+        if (serviceAccountJson != null && !serviceAccountJson.isBlank()) {
+            return new ByteArrayInputStream(serviceAccountJson.getBytes(StandardCharsets.UTF_8));
+        }
+        return new ClassPathResource(LOCAL_CREDENTIALS_FILE).getInputStream();
     }
 }
