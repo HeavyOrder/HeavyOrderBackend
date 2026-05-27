@@ -3,6 +3,7 @@ package kr.co.heavyorder.api.domain.member;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
+import kr.co.heavyorder.api.domain.excavator.ExcavatorModel;
 import kr.co.heavyorder.api.domain.reservation.Reservation;
 import lombok.*;
 
@@ -41,10 +42,18 @@ public class Member extends BaseTimeEntity {
 
     private Double longitude;
 
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "excavator_model_id")
+    private ExcavatorModel excavatorModel;
+
     @Column(nullable = false)
     private boolean deleted = false;
 
     private LocalDateTime deletedAt;
+
+    public void updateExcavatorModel(ExcavatorModel excavatorModel) {
+        this.excavatorModel = excavatorModel;
+    }
 
     public void withdraw() {
         this.deleted = true;

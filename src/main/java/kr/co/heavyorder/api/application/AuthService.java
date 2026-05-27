@@ -1,11 +1,13 @@
 package kr.co.heavyorder.api.application;
 
 import kr.co.heavyorder.api.domain.PushTokenRepository;
+import kr.co.heavyorder.api.domain.excavator.ExcavatorModel;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.RoleType;
 import kr.co.heavyorder.api.exception.DuplicateEmailException;
 import kr.co.heavyorder.api.exception.ResourceNotFound;
 import kr.co.heavyorder.api.exception.UnauthorizedException;
+import kr.co.heavyorder.api.infra.repository.ExcavatorModelRepository;
 import kr.co.heavyorder.api.infra.repository.MemberRepository;
 import kr.co.heavyorder.api.web.dto.*;
 import kr.co.heavyorder.api.web.dto.member.MachineDriverDTO;
@@ -22,11 +24,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class AuthService {
     private final MemberRepository memberRepository;
+    private final ExcavatorModelRepository excavatorModelRepository;
     private final PushTokenRepository pushTokenRepository;
     private final PasswordEncoder passwordEncoder;
 
     public Member signUpMachineDriver(MachineDriverDTO driver) {
         checkExistEmail(driver);
+        ExcavatorModel model = excavatorModelRepository.findById(driver.getExcavatorModelId())
+                .orElseThrow(() -> new ResourceNotFound("존재하지 않는 굴착기 기종입니다."));
         Member member = Member.builder()
                 .email(driver.getEmail())
                 .password(passwordEncoder.encode(driver.getPassword()))
@@ -35,6 +40,7 @@ public class AuthService {
                 .latitude(driver.getLatitude())
                 .longitude(driver.getLongitude())
                 .build();
+        member.updateExcavatorModel(model);
         return memberRepository.save(member);
     }
 

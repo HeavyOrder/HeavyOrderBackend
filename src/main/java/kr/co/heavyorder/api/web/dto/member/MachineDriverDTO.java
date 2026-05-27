@@ -1,5 +1,6 @@
 package kr.co.heavyorder.api.web.dto.member;
 
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -8,4 +9,7 @@ import lombok.EqualsAndHashCode;
 public class MachineDriverDTO extends MemberDTO {
     private Double latitude;
     private Double longitude;
+
+    @NotNull
+    private Long excavatorModelId;
 }

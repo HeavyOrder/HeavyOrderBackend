@@ -14,6 +14,10 @@ public record WorkLogResponse(
         LocalDateTime dateTime,
         String description,
         BigDecimal workingHour,
+        boolean isBreaker,
+        Long excavatorModelId,
+        String excavatorModelName,
+        String excavatorBrandName,
         LocalDateTime createdAt,
         LocalDateTime updatedAt,
         List<WorkLogPhotoResponse> photos
@@ -23,6 +27,7 @@ public record WorkLogResponse(
                 .sorted(Comparator.comparing(p -> p.getCreatedAt() == null ? LocalDateTime.MIN : p.getCreatedAt()))
                 .map(WorkLogPhotoResponse::from)
                 .toList();
+        var model = workLog.getExcavatorModel();
         return new WorkLogResponse(
                 workLog.getId(),
                 workLog.getWriter().getEmail(),
@@ -30,6 +35,10 @@ public record WorkLogResponse(
                 workLog.getDateTime(),
                 workLog.getDescription(),
                 workLog.getWorkingHour(),
+                workLog.isBreaker(),
+                model != null ? model.getId() : null,
+                model != null ? model.getName() : null,
+                model != null ? model.getBrand().getName() : null,
                 workLog.getCreatedAt(),
                 workLog.getUpdatedAt(),
                 photoResponses
