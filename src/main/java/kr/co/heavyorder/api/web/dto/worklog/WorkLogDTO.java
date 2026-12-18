@@ -17,6 +17,10 @@ public class WorkLogDTO {
     @NotBlank
     private String location;
 
+    private Double latitude;
+
+    private Double longitude;
+
     @NotNull
     private LocalDateTime dateTime;
 

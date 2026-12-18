@@ -30,6 +30,12 @@ public class WorkLog extends BaseTimeEntity {
     @Column(nullable = false, length = 200)
     private String location;
 
+    @Column
+    private Double latitude;
+
+    @Column
+    private Double longitude;
+
     @Column(nullable = false)
     private LocalDateTime dateTime;
 
@@ -50,9 +56,11 @@ public class WorkLog extends BaseTimeEntity {
     private List<WorkLogPhoto> photos = new ArrayList<>();
 
     @Builder
-    public WorkLog(Member writer, String location, LocalDateTime dateTime, String description, BigDecimal workingHour, ExcavatorModel excavatorModel, boolean isBreaker) {
+    public WorkLog(Member writer, String location, Double latitude, Double longitude, LocalDateTime dateTime, String description, BigDecimal workingHour, ExcavatorModel excavatorModel, boolean isBreaker) {
         this.writer = writer;
         this.location = location;
+        this.latitude = latitude;
+        this.longitude = longitude;
         this.dateTime = dateTime;
         this.description = description;
         this.workingHour = workingHour;
@@ -60,8 +68,10 @@ public class WorkLog extends BaseTimeEntity {
         this.isBreaker = isBreaker;
     }
 
-    public void updateContents(String location, LocalDateTime dateTime, String description, BigDecimal workingHour, ExcavatorModel excavatorModel, boolean isBreaker) {
+    public void updateContents(String location, Double latitude, Double longitude, LocalDateTime dateTime, String description, BigDecimal workingHour, ExcavatorModel excavatorModel, boolean isBreaker) {
         this.location = location;
+        this.latitude = latitude;
+        this.longitude = longitude;
         this.dateTime = dateTime;
         this.description = description;
         this.workingHour = workingHour;

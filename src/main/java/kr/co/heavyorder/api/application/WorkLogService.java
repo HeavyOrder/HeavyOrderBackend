@@ -49,6 +49,8 @@ public class WorkLogService {
         WorkLog workLog = WorkLog.builder()
                 .writer(writer)
                 .location(dto.getLocation())
+                .latitude(dto.getLatitude())
+                .longitude(dto.getLongitude())
                 .dateTime(dto.getDateTime())
                 .description(dto.getDescription())
                 .workingHour(dto.getWorkingHour())
@@ -83,7 +85,7 @@ public class WorkLogService {
     public WorkLogResponse update(Long id, Member loginMember, WorkLogDTO dto) {
         WorkLog workLog = getOwnedWorkLog(id, loginMember);
         ExcavatorModel model = resolveModel(loginMember, dto.getExcavatorModelId());
-        workLog.updateContents(dto.getLocation(), dto.getDateTime(), dto.getDescription(), dto.getWorkingHour(), model, dto.isBreaker());
+        workLog.updateContents(dto.getLocation(), dto.getLatitude(), dto.getLongitude(), dto.getDateTime(), dto.getDescription(), dto.getWorkingHour(), model, dto.isBreaker());
         if (model != null) {
             eventPublisher.publishEvent(new WorkLogSavedEvent(loginMember.getId(), model.getId(), dto.getWorkingHour(), dto.isBreaker()));
         }
