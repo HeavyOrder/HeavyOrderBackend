@@ -106,7 +106,8 @@ docker compose up -d     # PostGIS 컨테이너 실행 (localhost:5432, DB/계�
 - 스키마는 Flyway 마이그레이션으로만 변경합니다. 새 변경은 `src/main/resources/db/migration/V{n}__설명.sql`로 추가합니다.
 - `db/seed`의 테스트 데이터는 로컬/dev 프로필에서만 적용되고, 운영(prod)에는 적용되지 않습니다.
 - DB를 초기화하려면 `docker compose down -v` 후 다시 실행합니다.
-- Apple Silicon에서는 `postgis/postgis` 이미지가 amd64 에뮬레이션으로 실행됩니다.
+- DB 이미지는 amd64/arm64를 모두 지원하는 `imresamu/postgis:16-3.4`를 사용합니다. Apple Silicon에서도 에뮬레이션 없이 네이티브로 실행됩니다.
+- 예전 `postgis/postgis` 이미지로 만든 볼륨이 남아 있다면 `docker compose down -v`로 지우고 다시 실행합니다. (OS 라이브러리 버전이 달라 정렬 규칙 경고가 날 수 있음)
 
 ### 테스트
 
