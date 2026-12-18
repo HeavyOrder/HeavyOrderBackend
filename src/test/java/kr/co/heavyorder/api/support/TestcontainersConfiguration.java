@@ -14,7 +14,7 @@ import org.testcontainers.utility.DockerImageName;
 public class TestcontainersConfiguration {
 
     private static final DockerImageName POSTGIS_IMAGE = DockerImageName
-            .parse("postgis/postgis:16-3.4")
+            .parse("imresamu/postgis:16-3.4")
             .asCompatibleSubstituteFor("postgres");
 
     @Bean
