@@ -2,6 +2,7 @@ package kr.co.heavyorder.api.domain.work;
 
 import jakarta.persistence.*;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
+import kr.co.heavyorder.api.domain.excavator.ExcavatorModel;
 import kr.co.heavyorder.api.domain.member.Member;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -29,6 +30,12 @@ public class WorkLog extends BaseTimeEntity {
     @Column(nullable = false, length = 200)
     private String location;
 
+    @Column
+    private Double latitude;
+
+    @Column
+    private Double longitude;
+
     @Column(nullable = false)
     private LocalDateTime dateTime;
 
@@ -38,23 +45,38 @@ public class WorkLog extends BaseTimeEntity {
     @Column(nullable = false, precision = 7, scale = 1)
     private BigDecimal workingHour;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "excavator_model_id")
+    private ExcavatorModel excavatorModel;
+
+    @Column(nullable = false)
+    private boolean isBreaker = false;
+
     @OneToMany(mappedBy = "workLog", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<WorkLogPhoto> photos = new ArrayList<>();
 
     @Builder
-    public WorkLog(Member writer, String location, LocalDateTime dateTime, String description, BigDecimal workingHour) {
+    public WorkLog(Member writer, String location, Double latitude, Double longitude, LocalDateTime dateTime, String description, BigDecimal workingHour, ExcavatorModel excavatorModel, boolean isBreaker) {
         this.writer = writer;
         this.location = location;
+        this.latitude = latitude;
+        this.longitude = longitude;
         this.dateTime = dateTime;
         this.description = description;
         this.workingHour = workingHour;
+        this.excavatorModel = excavatorModel;
+        this.isBreaker = isBreaker;
     }
 
-    public void updateContents(String location, LocalDateTime dateTime, String description, BigDecimal workingHour) {
+    public void updateContents(String location, Double latitude, Double longitude, LocalDateTime dateTime, String description, BigDecimal workingHour, ExcavatorModel excavatorModel, boolean isBreaker) {
         this.location = location;
+        this.latitude = latitude;
+        this.longitude = longitude;
         this.dateTime = dateTime;
         this.description = description;
         this.workingHour = workingHour;
+        this.excavatorModel = excavatorModel;
+        this.isBreaker = isBreaker;
     }
 
     public void addPhoto(WorkLogPhoto photo) {

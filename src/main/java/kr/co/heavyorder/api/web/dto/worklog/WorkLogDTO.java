@@ -17,6 +17,10 @@ public class WorkLogDTO {
     @NotBlank
     private String location;
 
+    private Double latitude;
+
+    private Double longitude;
+
     @NotNull
     private LocalDateTime dateTime;
 
@@ -27,4 +31,8 @@ public class WorkLogDTO {
     @DecimalMin("0.0")
     @Digits(integer = 6, fraction = 1)
     private BigDecimal workingHour;
+
+    private Long excavatorModelId;
+
+    private boolean isBreaker = false;
 }

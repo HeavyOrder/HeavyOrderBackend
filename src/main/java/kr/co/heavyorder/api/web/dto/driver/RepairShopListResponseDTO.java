@@ -7,15 +7,17 @@ public record RepairShopListResponseDTO(
         String businessName,
         String address,
         String phoneNumber,
-        double distanceKm
+        double distanceKm,
+        boolean isFavorite
 ) {
-    public static RepairShopListResponseDTO from(Member shop, double distanceKm) {
+    public static RepairShopListResponseDTO from(Member shop, double distanceKm, boolean isFavorite) {
         return new RepairShopListResponseDTO(
                 shop.getId(),
                 shop.getBusinessName(),
                 shop.getAddress(),
                 shop.getPhoneNumber(),
-                Math.round(distanceKm * 10.0) / 10.0
+                Math.round(distanceKm * 10.0) / 10.0,
+                isFavorite
         );
     }
 }

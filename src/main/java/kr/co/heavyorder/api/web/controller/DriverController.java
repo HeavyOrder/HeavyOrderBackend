@@ -7,6 +7,7 @@ import kr.co.heavyorder.api.exception.UnauthorizedException;
 import kr.co.heavyorder.api.web.SessionConst;
 import kr.co.heavyorder.api.web.dto.ApiResponse;
 import kr.co.heavyorder.api.web.dto.driver.AvailableSlotResponseDTO;
+import kr.co.heavyorder.api.web.dto.driver.FavoriteShopResponseDTO;
 import kr.co.heavyorder.api.web.dto.driver.RepairShopDetailResponseDTO;
 import kr.co.heavyorder.api.web.dto.driver.RepairShopListResponseDTO;
 import lombok.RequiredArgsConstructor;
@@ -31,7 +32,7 @@ public class DriverController {
             @RequestParam(defaultValue = "50") double radius
     ) {
         checkRoleType(loginMember, RoleType.DRIVER);
-        return ApiResponse.success(driverService.findNearbyRepairShops(lat, lng, radius));
+        return ApiResponse.success(driverService.findNearbyRepairShops(loginMember, lat, lng, radius));
     }
 
     @GetMapping("/repair-shops/{shopId}")
@@ -40,7 +41,7 @@ public class DriverController {
             @PathVariable Long shopId
     ) {
         checkRoleType(loginMember, RoleType.DRIVER);
-        return ApiResponse.success(driverService.getRepairShopDetail(shopId));
+        return ApiResponse.success(driverService.getRepairShopDetail(shopId, loginMember));
     }
 
     @GetMapping("/repair-shops/{shopId}/slots")
@@ -51,6 +52,34 @@ public class DriverController {
     ) {
         checkRoleType(loginMember, RoleType.DRIVER);
         return ApiResponse.success(driverService.getAvailableSlots(shopId, date));
+    }
+
+    @PostMapping("/repair-shops/{shopId}/favorite")
+    public ApiResponse<Void> addFavorite(
+            @SessionAttribute(SessionConst.LOGIN_MEMBER) Member loginMember,
+            @PathVariable Long shopId
+    ) {
+        checkRoleType(loginMember, RoleType.DRIVER);
+        driverService.addFavorite(loginMember, shopId);
+        return ApiResponse.success(null);
+    }
+
+    @DeleteMapping("/repair-shops/{shopId}/favorite")
+    public ApiResponse<Void> removeFavorite(
+            @SessionAttribute(SessionConst.LOGIN_MEMBER) Member loginMember,
+            @PathVariable Long shopId
+    ) {
+        checkRoleType(loginMember, RoleType.DRIVER);
+        driverService.removeFavorite(loginMember, shopId);
+        return ApiResponse.success(null);
+    }
+
+    @GetMapping("/favorites")
+    public ApiResponse<List<FavoriteShopResponseDTO>> getFavoriteShops(
+            @SessionAttribute(SessionConst.LOGIN_MEMBER) Member loginMember
+    ) {
+        checkRoleType(loginMember, RoleType.DRIVER);
+        return ApiResponse.success(driverService.getFavoriteShops(loginMember));
     }
 
     private void checkRoleType(Member member, RoleType role) {
