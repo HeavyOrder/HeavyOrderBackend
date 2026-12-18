@@ -16,6 +16,6 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addInterceptor(interceptor)
                 .order(1)
                 .addPathPatterns("/**")
-                .excludePathPatterns("/auth/sign-up/**", "/auth/login", "/h2-console/**");
+                .excludePathPatterns("/auth/sign-up/**", "/auth/login");
     }
 }

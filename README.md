@@ -15,7 +15,9 @@
 | Framework | Spring Boot 4.0.1 |
 | ORM | Spring Data JPA (Hibernate) |
 | Security | Spring Security + Session 기반 인증 |
-| DB | MySQL (운영), H2 (개발) |
+| DB | PostgreSQL 16 + PostGIS 3.4 |
+| Migration | Flyway |
+| Test | JUnit 5, Testcontainers (PostGIS) |
 | Build | Gradle |
 | Deploy | Docker (멀티스테이지 빌드), Railway |
 
@@ -92,26 +94,41 @@ src/main/java/kr/co/heavyorder/api/
 
 ## 실행 방법
 
-### 로컬 개발 환경 (H2 인메모리 DB)
+### 로컬 개발 환경 (PostgreSQL + PostGIS)
 
 ```bash
-./gradlew bootRun
+docker compose up -d     # PostGIS 컨테이너 실행 (localhost:5432, DB/계정/비밀번호: heavyorder)
+./gradlew bootRun        # Flyway가 스키마(db/migration)와 테스트 데이터(db/seed)를 적용
 ```
 
 기본 포트: `http://localhost:8080`
+
+- 스키마는 Flyway 마이그레이션으로만 변경합니다. 새 변경은 `src/main/resources/db/migration/V{n}__설명.sql`로 추가합니다.
+- `db/seed`의 테스트 데이터는 로컬/dev 프로필에서만 적용되고, 운영(prod)에는 적용되지 않습니다.
+- DB를 초기화하려면 `docker compose down -v` 후 다시 실행합니다.
+- Apple Silicon에서는 `postgis/postgis` 이미지가 amd64 에뮬레이션으로 실행됩니다.
+
+### 테스트
+
+```bash
+./gradlew test           # Docker 필요 (Testcontainers가 PostGIS 컨테이너를 띄움)
+```
 
 ### Docker 빌드 및 실행
 
 ```bash
 docker build -t heavyorder-backend .
 docker run -p 8080:8080 \
-  -e MYSQLHOST=... \
-  -e MYSQLPORT=3306 \
-  -e MYSQLDATABASE=... \
-  -e MYSQLUSER=... \
-  -e MYSQLPASSWORD=... \
+  -e SPRING_PROFILES_ACTIVE=prod \
+  -e PGHOST=... \
+  -e PGPORT=5432 \
+  -e PGDATABASE=... \
+  -e PGUSER=... \
+  -e PGPASSWORD=... \
   heavyorder-backend
 ```
+
+운영 DB에는 PostGIS 확장이 설치되어 있어야 합니다 (`V1__init.sql`의 `CREATE EXTENSION`에 권한 필요).
 
 ---
 

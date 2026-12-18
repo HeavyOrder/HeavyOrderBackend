@@ -34,6 +34,10 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class MaintenanceService {
 
+    // 교체 이력이 없을 때 누적 시간 계산의 시작점.
+    // LocalDateTime.MIN은 PostgreSQL timestamp 범위(기원전 4713년~)를 벗어나 쿼리 파라미터로 쓸 수 없다.
+    private static final LocalDateTime NO_REPLACEMENT_SINCE = LocalDateTime.of(1970, 1, 1, 0, 0);
+
     private final MaintenanceHistoryRepository historyRepository;
     private final MemberRepository memberRepository;
     private final ExcavatorModelRepository modelRepository;
@@ -103,7 +107,7 @@ public class MaintenanceService {
                                 BigDecimal addedHour, boolean isBreaker) {
         Optional<MaintenanceHistory> last = historyRepository
                 .findTopByMemberAndExcavatorModelAndPartCodeOrderByReplacedAtDesc(member, model, rule.partCode());
-        LocalDateTime since = last.map(MaintenanceHistory::getReplacedAt).orElse(LocalDateTime.MIN);
+        LocalDateTime since = last.map(MaintenanceHistory::getReplacedAt).orElse(NO_REPLACEMENT_SINCE);
 
         if (rule.intervalHours() != null) {
             BigDecimal current = workLogRepository.sumWorkingHourAfter(member.getId(), model.getId(), since);
@@ -127,7 +131,7 @@ public class MaintenanceService {
     private MaintenanceStatusResponse buildStatus(Member member, ExcavatorModel model, MaintenanceRuleDto rule) {
         Optional<MaintenanceHistory> last = historyRepository
                 .findTopByMemberAndExcavatorModelAndPartCodeOrderByReplacedAtDesc(member, model, rule.partCode());
-        LocalDateTime since = last.map(MaintenanceHistory::getReplacedAt).orElse(LocalDateTime.MIN);
+        LocalDateTime since = last.map(MaintenanceHistory::getReplacedAt).orElse(NO_REPLACEMENT_SINCE);
         LocalDateTime lastReplacedAt = last.map(MaintenanceHistory::getReplacedAt).orElse(null);
 
         BigDecimal accumulated = workLogRepository.sumWorkingHourAfter(member.getId(), model.getId(), since);
