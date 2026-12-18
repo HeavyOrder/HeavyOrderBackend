@@ -1,9 +1,12 @@
 package kr.co.heavyorder.api.infra.repository;
 
+import kr.co.heavyorder.api.domain.excavator.ExcavatorBrand;
 import kr.co.heavyorder.api.domain.reservation.Reservation;
 import kr.co.heavyorder.api.domain.reservation.ReservationStatus;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -27,5 +30,18 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
             Long repairShopId,
             LocalDateTime start,
             LocalDateTime end
+    );
+
+    @Query("""
+            SELECT COUNT(DISTINCT r.driver.id) FROM Reservation r
+            WHERE r.repairShop.id = :shopId
+              AND r.driver.excavatorModel.brand = :brand
+              AND r.reservationStatus = :status
+              AND r.driver.deleted = false
+            """)
+    long countDistinctDriversByRepairShopAndBrand(
+            @Param("shopId") Long shopId,
+            @Param("brand") ExcavatorBrand brand,
+            @Param("status") ReservationStatus status
     );
 }

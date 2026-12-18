@@ -8,16 +8,20 @@ public record RepairShopDetailResponseDTO(
         String address,
         String phoneNumber,
         Double latitude,
-        Double longitude
+        Double longitude,
+        boolean isFavorite,
+        long sameBrandDriverCount
 ) {
-    public static RepairShopDetailResponseDTO from(Member shop) {
+    public static RepairShopDetailResponseDTO from(Member shop, boolean isFavorite, long sameBrandDriverCount) {
         return new RepairShopDetailResponseDTO(
                 shop.getId(),
                 shop.getBusinessName(),
                 shop.getAddress(),
                 shop.getPhoneNumber(),
                 shop.getLatitude(),
-                shop.getLongitude()
+                shop.getLongitude(),
+                isFavorite,
+                sameBrandDriverCount
         );
     }
 }

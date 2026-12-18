@@ -1,14 +1,18 @@
 package kr.co.heavyorder.api.application;
 
 import kr.co.heavyorder.api.common.GeoUtils;
+import kr.co.heavyorder.api.domain.favorite.RepairShopFavorite;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.RoleType;
 import kr.co.heavyorder.api.domain.reservation.Reservation;
 import kr.co.heavyorder.api.domain.reservation.ReservationStatus;
 import kr.co.heavyorder.api.exception.ResourceNotFound;
+import kr.co.heavyorder.api.exception.WrongRequestException;
 import kr.co.heavyorder.api.infra.repository.MemberRepository;
+import kr.co.heavyorder.api.infra.repository.RepairShopFavoriteRepository;
 import kr.co.heavyorder.api.infra.repository.ReservationRepository;
 import kr.co.heavyorder.api.web.dto.driver.AvailableSlotResponseDTO;
+import kr.co.heavyorder.api.web.dto.driver.FavoriteShopResponseDTO;
 import kr.co.heavyorder.api.web.dto.driver.RepairShopDetailResponseDTO;
 import kr.co.heavyorder.api.web.dto.driver.RepairShopListResponseDTO;
 import lombok.RequiredArgsConstructor;
@@ -30,24 +34,66 @@ public class DriverService {
 
     private final MemberRepository memberRepository;
     private final ReservationRepository reservationRepository;
+    private final RepairShopFavoriteRepository favoriteRepository;
 
-    public List<RepairShopListResponseDTO> findNearbyRepairShops(double lat, double lng, double radiusKm) {
+    public List<RepairShopListResponseDTO> findNearbyRepairShops(Member driver, double lat, double lng, double radiusKm) {
+        Set<Long> favoriteShopIds = favoriteRepository.findByDriverId(driver.getId()).stream()
+                .map(f -> f.getRepairShop().getId())
+                .collect(Collectors.toSet());
+
         return memberRepository.findByRoleAndDeletedFalse(RoleType.REPAIR_SHOP).stream()
                 .filter(shop -> shop.getLatitude() != null && shop.getLongitude() != null)
                 .map(shop -> Map.entry(shop, GeoUtils.calculateDistance(lat, lng, shop.getLatitude(), shop.getLongitude())))
                 .filter(e -> e.getValue() <= radiusKm)
                 .sorted(Map.Entry.comparingByValue())
-                .map(e -> RepairShopListResponseDTO.from(e.getKey(), e.getValue()))
+                .map(e -> RepairShopListResponseDTO.from(e.getKey(), e.getValue(), favoriteShopIds.contains(e.getKey().getId())))
                 .toList();
     }
 
-    public RepairShopDetailResponseDTO getRepairShopDetail(Long shopId) {
+    public RepairShopDetailResponseDTO getRepairShopDetail(Long shopId, Member driver) {
         Member shop = memberRepository.findById(shopId)
                 .filter(m -> !m.isDeleted())
                 .orElseThrow(() -> new ResourceNotFound("공업사 정보가 없습니다."));
         if (shop.getRole() != RoleType.REPAIR_SHOP)
             throw new ResourceNotFound("공업사 정보가 없습니다.");
-        return RepairShopDetailResponseDTO.from(shop);
+
+        boolean isFavorite = favoriteRepository.existsByDriverIdAndRepairShopId(driver.getId(), shopId);
+
+        long sameBrandDriverCount = 0;
+        if (driver.getExcavatorModel() != null) {
+            sameBrandDriverCount = reservationRepository.countDistinctDriversByRepairShopAndBrand(
+                    shopId,
+                    driver.getExcavatorModel().getBrand(),
+                    ReservationStatus.COMPLETED
+            );
+        }
+
+        return RepairShopDetailResponseDTO.from(shop, isFavorite, sameBrandDriverCount);
+    }
+
+    @Transactional
+    public void addFavorite(Member driver, Long shopId) {
+        if (favoriteRepository.existsByDriverIdAndRepairShopId(driver.getId(), shopId)) {
+            return;
+        }
+        Member shop = memberRepository.findById(shopId)
+                .filter(m -> !m.isDeleted() && m.getRole() == RoleType.REPAIR_SHOP)
+                .orElseThrow(() -> new ResourceNotFound("공업사 정보가 없습니다."));
+        favoriteRepository.save(RepairShopFavorite.of(driver, shop));
+    }
+
+    @Transactional
+    public void removeFavorite(Member driver, Long shopId) {
+        if (!favoriteRepository.existsByDriverIdAndRepairShopId(driver.getId(), shopId)) {
+            throw new WrongRequestException("즐겨찾기에 등록되지 않은 공업사입니다.");
+        }
+        favoriteRepository.deleteByDriverIdAndRepairShopId(driver.getId(), shopId);
+    }
+
+    public List<FavoriteShopResponseDTO> getFavoriteShops(Member driver) {
+        return favoriteRepository.findByDriverId(driver.getId()).stream()
+                .map(f -> FavoriteShopResponseDTO.from(f.getRepairShop()))
+                .toList();
     }
 
     // 운영시간 09:00 ~ 17:00 (1시간 단위 9슬롯)
