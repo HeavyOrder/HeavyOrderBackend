@@ -1,0 +1,7 @@
+window: 2026-12-18T17:41:31-05:00 ~ 2026-12-18T17:43:03-05:00
+error_lines: 0
+oom_lines: 0
+exceptions:
+  18 org.springframework.http.converter.HttpMessageNotWritableException:
+  18 java.io.IOException:
+   1 org.springframework.web.HttpRequestMethodNotSupportedException:

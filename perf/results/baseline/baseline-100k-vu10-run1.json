@@ -1,0 +1,29 @@
+{
+  "label": "baseline-100k-vu10-run1",
+  "config": {
+    "baseUrl": "http://localhost:8080",
+    "radiusKm": 5,
+    "vus": 10,
+    "warmup": "30s",
+    "duration": "60s"
+  },
+  "measure": {
+    "requests": 606,
+    "rps": 10.1,
+    "failRate": 0,
+    "latencyMs": {
+      "avg": 985.4992013201319,
+      "p50": 952.4304999999999,
+      "p90": 1193.405,
+      "p95": 1249.9007499999998,
+      "p99": 1367.09215,
+      "max": 1520.787
+    },
+    "resultCount": {
+      "avg": 6313.179867986799,
+      "min": 4098,
+      "max": 8959
+    },
+    "bytesPerRequest": 1168014.4389438943
+  }
+}

@@ -52,3 +52,6 @@ src/main/resources/firebase-service-account.json
 *\ 2.*
 *\ 3
 *\ 3.*
+
+### 성능 측정 로그 (GC 로그 등) ###
+perf/logs/
