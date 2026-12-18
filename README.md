@@ -131,6 +131,18 @@ docker run -p 8080:8080 \
 
 운영 DB에는 PostGIS 확장이 설치되어 있어야 합니다 (`V1__init.sql`의 `CREATE EXTENSION`에 권한 필요).
 
+### 성능 측정 (근처 정비소 검색)
+
+```bash
+./gradlew bootJar
+docker compose --profile perf up -d    # DB + 측정용 앱 컨테이너 (힙 2GB 고정, SQL 로그 끔)
+docker compose exec -T db psql -U heavyorder -d heavyorder -v count=10000 < perf/data/seed-repair-shops.sql
+perf/run-nearby.sh baseline-10k-vu50 50  # 워밍업 30초 + 측정 60초, 3회 반복
+```
+
+- `perf/data/seed-repair-shops.sql`은 **성능 측정용 가짜 데이터**를 만듭니다. 로컬 측정 DB에서만 실행합니다.
+- 측정 환경, 절차, 결과는 [docs/performance.md](docs/performance.md)에 정리합니다.
+
 ---
 
 ## 주요 설계 포인트
