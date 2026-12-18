@@ -41,7 +41,7 @@ public class ExcavatorModel extends BaseTimeEntity {
 
     private String note;
 
-    @Column(name = "maintenance_rules", columnDefinition = "LONGTEXT")
+    @Column(name = "maintenance_rules", columnDefinition = "TEXT")
     private String maintenanceRules;
 
     @Builder
