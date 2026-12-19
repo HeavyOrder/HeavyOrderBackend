@@ -141,6 +141,7 @@ perf/run-nearby.sh baseline-10k-vu50 50  # 워밍업 30초 + 측정 60초, 3회 
 ```
 
 - `perf/data/seed-repair-shops.sql`은 **성능 측정용 가짜 데이터**를 만듭니다. 로컬 측정 DB에서만 실행합니다.
+- PostGIS 방식의 "GiST 인덱스 없음/있음" 측정은 `perf/sql/location-index-drop.sql`, `perf/sql/location-index-create.sql`로 인덱스를 끄고 켭니다.
 - 측정 환경, 절차, 결과는 [docs/performance.md](docs/performance.md)에 정리합니다.
 
 ---

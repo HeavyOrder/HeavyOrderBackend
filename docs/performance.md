@@ -8,6 +8,7 @@
 | 방식 | 설명 | 측정 PR |
 |---|---|---|
 | **baseline** (기존 방식) | `role=REPAIR_SHOP` 회원 **전체**를 JPA 엔티티로 조회 → Java(Haversine, `GeoUtils`)로 거리 계산 → 반경 필터 → 거리순 정렬 | #89 |
+| **PostGIS** (#91에서 전환, 측정 예정) | `members.location`(geography) 네이티브 쿼리: `ST_DWithin` 반경 필터 → `<->` 거리순 정렬 → `ST_Distance` 거리, 필요한 컬럼만 프로젝션. 거리는 구체 기준(`use_spheroid=false`)으로 기존과 결과를 맞춤. GiST 인덱스 없음/있음 두 조건으로 측정 | 다음 PR |
 
 - API: `GET /driver/repair-shops?lat=&lng=&radius=` (세션 인증 + DRIVER 역할 필요)
 - 응답: 반경 안의 정비소 전체 (페이지네이션 없음)
@@ -137,9 +138,33 @@ perf/run-nearby.sh baseline-100k-vu50 50
 
 k6만 따로 돌릴 때: `k6 run -e VUS=50 -e RADIUS_KM=5 -e WARMUP=30s -e DURATION=60s perf/k6/nearby-repair-shops.js`
 
+**PostGIS 측정 시 GiST 인덱스 끄고 켜기**
+
+`members.location` GiST 인덱스는 Flyway `V3__add_members_location_gist_index.sql`로 만들어진다. "인덱스 없음" 조건은 측정 전에 인덱스를 지우고, 끝나면 반드시 다시 만든다.
+(Flyway는 적용 이력만 확인하므로 인덱스를 지워도 앱 기동에는 영향이 없다. `ANALYZE`까지 같이 실행한다)
+
+```bash
+# 인덱스 끄기 -> 측정
+docker compose exec -T db psql -U heavyorder -d heavyorder < perf/sql/location-index-drop.sql
+perf/run-nearby.sh postgis-noindex-10k-vu10 10 3 perf/results/postgis
+
+# 인덱스 켜기 -> 측정
+docker compose exec -T db psql -U heavyorder -d heavyorder < perf/sql/location-index-create.sql
+perf/run-nearby.sh postgis-gist-10k-vu10 10 3 perf/results/postgis
+
+# 현재 인덱스 상태 확인
+docker compose exec -T db psql -U heavyorder -d heavyorder -c "SELECT indexname FROM pg_indexes WHERE tablename = 'members';"
+```
+
 ## 7. 한계
 
 - 로컬 노트북 한 대에서 k6, 앱, DB가 CPU를 나눠 쓴다. 절대값보다 **같은 환경에서의 방식 간 비교**에 의미가 있다.
 - 실제 운영처럼 앱과 DB가 별도 호스트에 있으면 네트워크 전송 비용이 추가된다. 전체 행을 가져오는 baseline에 더 불리한 요소지만 여기서는 재지 않았다.
 - 세션 하나를 모든 VU가 같이 쓴다. 로그인 부하와 세션 생성 비용은 포함하지 않는다.
 - 즐겨찾기가 없는 기사 계정으로 측정했다. 즐겨찾기 조회 쿼리는 실행되지만 결과는 0건이다.
+
+## 8. 다음 단계
+
+- **PostGIS 방식 측정**: baseline과 완전히 같은 조건(같은 데이터, 반경 5km, 같은 응답 건수, 1만/10만 × VU 10/50, 3회 중간값)으로 "GiST 없음 / GiST 있음"을 측정해 4장 표에 행을 추가한다.
+- **거리 계산 기준 (구체 → 타원체)**: 현재는 기존 결과를 바꾸지 않기 위해 구체 기준(`use_spheroid=false`)으로 계산한다. geography 기본값인 WGS84 타원체가 더 정확하지만, 실측 시 구체와 최대 0.24%(반경 5km 안 최대 11.76m, 50km 안 최대 117.37m) 차이가 나서 반경 경계의 정비소와 `distanceKm` 값이 바뀐다. 결과가 바뀌는 변경이라 별도로 결정한다.
+- **결과 수 제한 / 페이지네이션**: 클라이언트가 `radius` 없이 호출해 기본 50km가 적용되고 결과를 전부 렌더링한다. 응답 형식과 화면 동작이 바뀌는 결정이라 클라이언트와 함께 검토한다. (#92)
