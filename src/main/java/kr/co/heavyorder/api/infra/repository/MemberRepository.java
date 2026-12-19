@@ -16,7 +16,6 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     List<Member> findByRole(RoleType role);
     Optional<Member> findByEmailAndDeletedFalse(String email);
     boolean existsByEmailAndDeletedFalse(String email);
-    List<Member> findByRoleAndDeletedFalse(RoleType role);
 
     /**
      * 반경 안의 정비소를 가까운 순으로 조회한다.
