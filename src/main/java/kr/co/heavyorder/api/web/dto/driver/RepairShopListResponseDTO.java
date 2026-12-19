@@ -1,6 +1,6 @@
 package kr.co.heavyorder.api.web.dto.driver;
 
-import kr.co.heavyorder.api.domain.member.Member;
+import kr.co.heavyorder.api.infra.repository.NearbyRepairShop;
 
 public record RepairShopListResponseDTO(
         Long id,
@@ -10,7 +10,8 @@ public record RepairShopListResponseDTO(
         double distanceKm,
         boolean isFavorite
 ) {
-    public static RepairShopListResponseDTO from(Member shop, double distanceKm, boolean isFavorite) {
+    public static RepairShopListResponseDTO from(NearbyRepairShop shop, boolean isFavorite) {
+        double distanceKm = shop.getDistanceMeters() / 1000.0;
         return new RepairShopListResponseDTO(
                 shop.getId(),
                 shop.getBusinessName(),
