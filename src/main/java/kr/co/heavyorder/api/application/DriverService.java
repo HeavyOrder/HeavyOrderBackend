@@ -1,6 +1,6 @@
 package kr.co.heavyorder.api.application;
 
-import kr.co.heavyorder.api.common.GeoUtils;
+import kr.co.heavyorder.api.domain.common.GeoPoints;
 import kr.co.heavyorder.api.domain.favorite.RepairShopFavorite;
 import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.member.RoleType;
@@ -23,7 +23,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -41,12 +40,9 @@ public class DriverService {
                 .map(f -> f.getRepairShop().getId())
                 .collect(Collectors.toSet());
 
-        return memberRepository.findByRoleAndDeletedFalse(RoleType.REPAIR_SHOP).stream()
-                .filter(shop -> shop.getLatitude() != null && shop.getLongitude() != null)
-                .map(shop -> Map.entry(shop, GeoUtils.calculateDistance(lat, lng, shop.getLatitude(), shop.getLongitude())))
-                .filter(e -> e.getValue() <= radiusKm)
-                .sorted(Map.Entry.comparingByValue())
-                .map(e -> RepairShopListResponseDTO.from(e.getKey(), e.getValue(), favoriteShopIds.contains(e.getKey().getId())))
+        // 반경 필터와 거리순 정렬은 DB(PostGIS)에서 처리하고, 목록에 필요한 컬럼만 가져온다
+        return memberRepository.findNearbyRepairShops(GeoPoints.of(lat, lng), radiusKm * 1000).stream()
+                .map(shop -> RepairShopListResponseDTO.from(shop, favoriteShopIds.contains(shop.getId())))
                 .toList();
     }
 

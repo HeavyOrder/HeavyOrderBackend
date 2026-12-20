@@ -12,7 +12,8 @@
 -- 동작:
 --   1. 이전에 넣은 측정용 데이터(perf-*@perf.heavyorder.test)를 지우고 count 건을 새로 넣는다. (재실행 가능)
 --   2. 실제 회원가입(AuthService.signUpRepairShop)과 같은 구조로 members 한 테이블에만 넣는다.
---      role=REPAIR_SHOP, deleted=false, business_name, address, phone_number, latitude, longitude, bcrypt password
+--      role=REPAIR_SHOP, deleted=false, business_name, address, phone_number, latitude, longitude, location, bcrypt password
+--      location(geography)은 앱(GeoPoints)과 같이 (x=경도, y=위도) 순서로 latitude/longitude에서 만든다.
 --   3. 부하 테스트 로그인용 기사 계정 1개를 만든다. (perf-driver@perf.heavyorder.test / perf1234!)
 --   4. setseed로 난수 시드를 고정해 같은 count면 같은 좌표가 만들어진다.
 --
@@ -66,7 +67,7 @@ INSERT INTO perf_region (name, lat, lng, sigma_km, weight) VALUES
     ('원주',           37.3422, 127.9202,  5,  1),
     ('제주',           33.4996, 126.5312,  5,  1);
 
-INSERT INTO members (deleted, latitude, longitude, created_at, updated_at,
+INSERT INTO members (deleted, latitude, longitude, location, created_at, updated_at,
                      address, business_name, email, password, phone_number, role)
 WITH region AS (
     -- 가중치 누적 비율: 난수 u가 속한 구간의 권역을 고른다
@@ -91,6 +92,7 @@ placed AS (
 SELECT false,
        lat,
        lng,
+       ST_SetSRID(ST_MakePoint(lng, lat), 4326)::geography,
        now(),
        now(),
        '[측정용] ' || region_name || ' 가짜주소 ' || g,
@@ -103,9 +105,9 @@ SELECT false,
 FROM placed;
 
 -- 부하 테스트 로그인용 기사 계정 (GET /driver/repair-shops는 DRIVER 역할만 호출 가능)
-INSERT INTO members (deleted, latitude, longitude, created_at, updated_at, excavator_model_id,
+INSERT INTO members (deleted, latitude, longitude, location, created_at, updated_at, excavator_model_id,
                      email, password, phone_number, role)
-VALUES (false, 37.5665, 126.9780, now(), now(), (SELECT min(model_id) FROM excavator_models),
+VALUES (false, 37.5665, 126.9780, ST_SetSRID(ST_MakePoint(126.9780, 37.5665), 4326)::geography, now(), now(), (SELECT min(model_id) FROM excavator_models),
         'perf-driver@perf.heavyorder.test',
         '$2y$10$Py.DeCWcItXQvzXZCRKzWebUaqwPN3gL1bwVahruon8fI8gFPKU06',
         '010-0000-0000', 'DRIVER');
