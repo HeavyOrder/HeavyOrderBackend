@@ -42,7 +42,8 @@ out/
 **/._.DS_Store
 
 ### Claude ###
-CLAUDE.md
+# 개인 설정 (공용 규칙은 CLAUDE.md로 커밋한다)
+CLAUDE.local.md
 
 ### Firebase ###
 src/main/resources/firebase-service-account.json
