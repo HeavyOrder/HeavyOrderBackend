@@ -143,6 +143,25 @@ perf/run-nearby.sh baseline-10k-vu50 50  # 워밍업 30초 + 측정 60초, 3회 
 - `perf/data/seed-repair-shops.sql`은 **성능 측정용 가짜 데이터**를 만듭니다. 로컬 측정 DB에서만 실행합니다.
 - PostGIS 방식의 "GiST 인덱스 없음/있음" 측정은 `perf/sql/location-index-drop.sql`, `perf/sql/location-index-create.sql`로 인덱스를 끄고 켭니다.
 - 측정 환경, 절차, 결과는 [docs/performance.md](docs/performance.md)에 정리합니다.
+- 세 방식(기존 / PostGIS 인덱스 없음 / PostGIS + GiST)을 한 번에 재려면 `perf/run-compare.sh`를 사용합니다. 절차는 [docs/performance.md 10장](docs/performance.md#10-측정-방법-재현-절차)을 참고합니다.
+
+---
+
+## 정비소 위치 검색 성능 개선
+
+**문제** 근처 정비소 검색(`GET /driver/repair-shops`)이 정비소 **전체**를 JPA 엔티티로 불러온 뒤 Java(Haversine)로 거리를 계산하고 반경으로 걸렀습니다. 정비소 10만 건이면 요청마다 10만 행(27.93 MB)을 DB에서 앱으로 옮기고 엔티티로 만들어, 힙 2GB에서 GC 정지가 측정 시간의 절반에 가까웠습니다.
+
+**결정** 반경 필터와 거리순 정렬을 DB로 옮겼습니다. PostgreSQL + PostGIS의 `geography` 컬럼에 GiST 공간 인덱스를 걸고, `ST_DWithin`(반경) + `<->`(거리순) 네이티브 쿼리로 필요한 5개 컬럼만 조회합니다. 기존 결과를 바꾸지 않도록 거리는 구체 기준으로 계산하며, 응답 형식과 내용은 그대로입니다.
+
+**결과** (정비소 10만 건, 반경 5km, VU 10, 같은 세션에서 기존 방식과 비교, 3회 중간값)
+
+| 지표 | 기존 | PostGIS + GiST |
+|---|---|---|
+| p95 | 811.6 ms | 121.7 ms |
+| 처리량 (RPS) | 16.2 | 119.0 |
+| 요청당 DB → 앱 전송량 | 27.93 MB | 831.8 KB |
+
+측정 환경, 방식별(인덱스 없음 포함) 결과, EXPLAIN, 해석과 한계는 [docs/performance.md](docs/performance.md)에 있습니다. 로컬 실행은 [실행 방법](#실행-방법), 측정 재현은 [성능 측정](#성능-측정-근처-정비소-검색)을 참고하세요.
 
 ---
 
