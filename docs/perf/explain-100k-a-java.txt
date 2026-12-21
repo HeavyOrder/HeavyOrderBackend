@@ -1,0 +1,19 @@
+-- A. 기존 방식: Hibernate findByRoleAndDeletedFalse가 실행하는 SQL (DB statement 로그 원문, 파라미터 치환)
+-- 데이터: 측정용 정비소 100,000 + 기존 seed 10 (members 전체 100015행)
+-- 인덱스 idx_members_location: 있음
+-- 같은 쿼리를 두 번 실행하고 두 번째(캐시가 데워진 상태) 결과를 저장했다. 측정 시각: 2026-12-21 14:14:04 -0500
+--
+SELECT m1_0.member_id, m1_0.address, m1_0.business_name, m1_0.created_at, m1_0.deleted, m1_0.deleted_at, m1_0.email, m1_0.excavator_model_id, m1_0.latitude, m1_0.longitude, m1_0.password, m1_0.phone_number, m1_0.role, m1_0.updated_at FROM members m1_0 WHERE m1_0.role = 'REPAIR_SHOP' AND m1_0.deleted = false;
+
+                                                      QUERY PLAN                                                      
+----------------------------------------------------------------------------------------------------------------------
+ Seq Scan on members m1_0  (cost=0.00..5238.19 rows=100015 width=252) (actual time=0.007..11.832 rows=100010 loops=1)
+   Filter: ((NOT deleted) AND ((role)::text = 'REPAIR_SHOP'::text))
+   Rows Removed by Filter: 5
+   Buffers: shared hit=3988
+ Planning:
+   Buffers: shared hit=135
+ Planning Time: 0.144 ms
+ Execution Time: 13.773 ms
+(8 rows)
+

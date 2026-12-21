@@ -1,0 +1,33 @@
+-- C. PostGIS + GiST 인덱스: MemberRepository.findNearbyRepairShops (강남역, 반경 5km)
+-- 데이터: 측정용 정비소 100,000 + 기존 seed 10 (members 전체 100015행)
+-- 인덱스 idx_members_location: 있음
+-- 같은 쿼리를 두 번 실행하고 두 번째(캐시가 데워진 상태) 결과를 저장했다. 측정 시각: 2026-12-21 14:14:07 -0500
+--
+SELECT m.member_id AS id, m.business_name AS businessName, m.address AS address, m.phone_number AS phoneNumber, ST_Distance(m.location, p.here, false) AS distanceMeters FROM members m, (SELECT CAST(ST_SetSRID(ST_MakePoint(127.0276, 37.4979), 4326) AS geography) AS here) p WHERE m.role = 'REPAIR_SHOP' AND m.deleted = false AND ST_DWithin(m.location, p.here, 5000, false) ORDER BY m.location <-> p.here, m.member_id;
+
+                                                                                                QUERY PLAN                                                                                                 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Gather Merge  (cost=63819.94..63820.87 rows=8 width=110) (actual time=12.131..14.678 rows=8959 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=4861
+   ->  Sort  (cost=62819.91..62819.92 rows=4 width=110) (actual time=7.940..8.058 rows=2986 loops=3)
+         Sort Key: ((m.location <-> '0101000020E6100000A857CA32C4C15F40D656EC2FBBBF4240'::geography)), m.member_id
+         Sort Method: quicksort  Memory: 886kB
+         Buffers: shared hit=4861
+         Worker 0:  Sort Method: quicksort  Memory: 295kB
+         Worker 1:  Sort Method: quicksort  Memory: 301kB
+         ->  Parallel Bitmap Heap Scan on members m  (cost=488.26..62819.87 rows=4 width=110) (actual time=3.862..7.390 rows=2986 loops=3)
+               Filter: ((NOT deleted) AND ((role)::text = 'REPAIR_SHOP'::text) AND st_dwithin(location, '0101000020E6100000A857CA32C4C15F40D656EC2FBBBF4240'::geography, '5000'::double precision, false))
+               Rows Removed by Filter: 1139
+               Heap Blocks: exact=2231
+               Buffers: shared hit=4829
+               ->  Bitmap Index Scan on idx_members_location  (cost=0.00..488.26 rows=11181 width=0) (actual time=1.257..1.258 rows=12376 loops=1)
+                     Index Cond: (location && _st_expand('0101000020E6100000A857CA32C4C15F40D656EC2FBBBF4240'::geography, '5000'::double precision))
+                     Buffers: shared hit=163
+ Planning:
+   Buffers: shared hit=261
+ Planning Time: 5.615 ms
+ Execution Time: 14.950 ms
+(22 rows)
+

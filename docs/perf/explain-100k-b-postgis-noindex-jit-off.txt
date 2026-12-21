@@ -1,0 +1,27 @@
+-- 분석용 (측정 조건 아님): B와 같은 쿼리를 이 세션에서만 SET jit = off로 실행한 결과.
+-- 실제 측정은 PostgreSQL 기본 설정(jit = on)으로 했다. B의 실행 시간 중 JIT 컴파일 비용을 분리해 보기 위함.
+-- 인덱스 idx_members_location: 없음. 두 번 실행하고 두 번째 결과를 저장. 측정 시각: 2026-12-21 14:14:25 -0500
+--
+SET jit = off;
+SELECT m.member_id AS id, m.business_name AS businessName, m.address AS address, m.phone_number AS phoneNumber, ST_Distance(m.location, p.here, false) AS distanceMeters FROM members m, (SELECT CAST(ST_SetSRID(ST_MakePoint(127.0276, 37.4979), 4326) AS geography) AS here) p WHERE m.role = 'REPAIR_SHOP' AND m.deleted = false AND ST_DWithin(m.location, p.here, 5000, false) ORDER BY m.location <-> p.here, m.member_id;
+
+                                                                                                QUERY PLAN                                                                                                 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Gather Merge  (cost=526471.43..526472.37 rows=8 width=110) (actual time=16.579..19.113 rows=8959 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=4878
+   ->  Sort  (cost=525471.41..525471.42 rows=4 width=110) (actual time=12.640..12.773 rows=2986 loops=3)
+         Sort Key: ((m.location <-> '0101000020E6100000A857CA32C4C15F40D656EC2FBBBF4240'::geography)), m.member_id
+         Sort Method: quicksort  Memory: 844kB
+         Buffers: shared hit=4878
+         Worker 0:  Sort Method: quicksort  Memory: 317kB
+         Worker 1:  Sort Method: quicksort  Memory: 321kB
+         ->  Parallel Seq Scan on members m  (cost=0.00..525471.37 rows=4 width=110) (actual time=2.269..12.061 rows=2986 loops=3)
+               Filter: ((NOT deleted) AND ((role)::text = 'REPAIR_SHOP'::text) AND st_dwithin(location, '0101000020E6100000A857CA32C4C15F40D656EC2FBBBF4240'::geography, '5000'::double precision, false))
+               Rows Removed by Filter: 30352
+               Buffers: shared hit=4788
+ Planning Time: 0.059 ms
+ Execution Time: 19.381 ms
+(16 rows)
+
