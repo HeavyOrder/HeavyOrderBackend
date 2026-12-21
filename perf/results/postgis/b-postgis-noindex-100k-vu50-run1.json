@@ -1,0 +1,29 @@
+{
+  "label": "b-postgis-noindex-100k-vu50-run1",
+  "config": {
+    "baseUrl": "http://localhost:8080",
+    "radiusKm": 5,
+    "vus": 50,
+    "warmup": "30s",
+    "duration": "60s"
+  },
+  "measure": {
+    "requests": 2900,
+    "rps": 48.333333333333336,
+    "failRate": 0,
+    "latencyMs": {
+      "avg": 1034.0567144827594,
+      "p50": 1020.0840000000001,
+      "p90": 1179.3755,
+      "p95": 1277.0027499999997,
+      "p99": 1876.9878899999999,
+      "max": 2800.811
+    },
+    "resultCount": {
+      "avg": 6323.659310344828,
+      "min": 4098,
+      "max": 8959
+    },
+    "bytesPerRequest": 1166556.1162068965
+  }
+}
