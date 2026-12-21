@@ -1,0 +1,13 @@
+{
+  "window": [
+    "2026-12-21T14:10:46-05:00",
+    "2026-12-21T14:11:47-05:00"
+  ],
+  "pauseCount": 328,
+  "pauseTotalMs": 4239.8,
+  "pauseMaxMs": 21.4,
+  "pauseRatioPct": 6.95,
+  "fullGcCount": 0,
+  "maxHeapAfterGcMB": 460,
+  "oomOrExhaustedLines": 0
+}

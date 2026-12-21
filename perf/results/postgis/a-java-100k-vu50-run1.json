@@ -1,0 +1,29 @@
+{
+  "label": "a-java-100k-vu50-run1",
+  "config": {
+    "baseUrl": "http://localhost:8080",
+    "radiusKm": 5,
+    "vus": 50,
+    "warmup": "30s",
+    "duration": "60s"
+  },
+  "measure": {
+    "requests": 876,
+    "rps": 14.6,
+    "failRate": 0,
+    "latencyMs": {
+      "avg": 3516.9126358447515,
+      "p50": 3422.759,
+      "p90": 3738.811,
+      "p95": 4527.774249999993,
+      "p99": 6292.72325,
+      "max": 6970.16
+    },
+    "resultCount": {
+      "avg": 6389.509132420091,
+      "min": 4098,
+      "max": 8959
+    },
+    "bytesPerRequest": 1180971.5445205478
+  }
+}

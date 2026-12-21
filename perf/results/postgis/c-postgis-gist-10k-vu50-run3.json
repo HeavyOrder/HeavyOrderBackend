@@ -1,0 +1,29 @@
+{
+  "label": "c-postgis-gist-10k-vu50-run3",
+  "config": {
+    "baseUrl": "http://localhost:8080",
+    "radiusKm": 5,
+    "vus": 50,
+    "warmup": "30s",
+    "duration": "60s"
+  },
+  "measure": {
+    "requests": 80265,
+    "rps": 1337.75,
+    "failRate": 0,
+    "latencyMs": {
+      "avg": 36.82322582694834,
+      "p50": 36.276,
+      "p90": 61.2446,
+      "p95": 67.2794,
+      "p99": 93.63824,
+      "max": 198.623
+    },
+    "resultCount": {
+      "avg": 622.4634024792873,
+      "min": 397,
+      "max": 887
+    },
+    "bytesPerRequest": 113287.03254220395
+  }
+}

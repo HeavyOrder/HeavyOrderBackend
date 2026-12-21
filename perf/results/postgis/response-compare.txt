@@ -1,0 +1,601 @@
+# 응답 비교 (perf/tools/compare_responses.py, 서울 8개 좌표, 반경 5km, 각 방식 측정 직후 같은 앱으로 저장한 응답)
+
+## 10k A vs B
+[
+  {
+    "origin": "gangnam",
+    "count": [
+      887,
+      887
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "guro-digital",
+    "count": [
+      542,
+      542
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "hongdae",
+    "count": [
+      616,
+      616
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "jamsil",
+    "count": [
+      680,
+      680
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "magoknaru",
+    "count": [
+      397,
+      397
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "nowon",
+    "count": [
+      434,
+      434
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "seoul-station",
+    "count": [
+      716,
+      716
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "yeouido",
+    "count": [
+      703,
+      703
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  }
+]
+
+## 10k B vs C
+[
+  {
+    "origin": "gangnam",
+    "count": [
+      887,
+      887
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "guro-digital",
+    "count": [
+      542,
+      542
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "hongdae",
+    "count": [
+      616,
+      616
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "jamsil",
+    "count": [
+      680,
+      680
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "magoknaru",
+    "count": [
+      397,
+      397
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "nowon",
+    "count": [
+      434,
+      434
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "seoul-station",
+    "count": [
+      716,
+      716
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "yeouido",
+    "count": [
+      703,
+      703
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  }
+]
+
+## 10k A vs C
+[
+  {
+    "origin": "gangnam",
+    "count": [
+      887,
+      887
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "guro-digital",
+    "count": [
+      542,
+      542
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "hongdae",
+    "count": [
+      616,
+      616
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "jamsil",
+    "count": [
+      680,
+      680
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "magoknaru",
+    "count": [
+      397,
+      397
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "nowon",
+    "count": [
+      434,
+      434
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "seoul-station",
+    "count": [
+      716,
+      716
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "yeouido",
+    "count": [
+      703,
+      703
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  }
+]
+
+## 100k A vs B
+[
+  {
+    "origin": "gangnam",
+    "count": [
+      8959,
+      8959
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 1,
+    "otherFieldDiff": 0,
+    "identicalBody": false
+  },
+  {
+    "origin": "guro-digital",
+    "count": [
+      5893,
+      5893
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "hongdae",
+    "count": [
+      6278,
+      6278
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 1,
+    "otherFieldDiff": 0,
+    "identicalBody": false
+  },
+  {
+    "origin": "jamsil",
+    "count": [
+      6570,
+      6570
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "magoknaru",
+    "count": [
+      4098,
+      4098
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 1,
+    "otherFieldDiff": 0,
+    "identicalBody": false
+  },
+  {
+    "origin": "nowon",
+    "count": [
+      4289,
+      4289
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "seoul-station",
+    "count": [
+      7417,
+      7417
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "yeouido",
+    "count": [
+      7378,
+      7378
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 1,
+    "otherFieldDiff": 0,
+    "identicalBody": false
+  }
+]
+
+## 100k B vs C
+[
+  {
+    "origin": "gangnam",
+    "count": [
+      8959,
+      8959
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "guro-digital",
+    "count": [
+      5893,
+      5893
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "hongdae",
+    "count": [
+      6278,
+      6278
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "jamsil",
+    "count": [
+      6570,
+      6570
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "magoknaru",
+    "count": [
+      4098,
+      4098
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "nowon",
+    "count": [
+      4289,
+      4289
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "seoul-station",
+    "count": [
+      7417,
+      7417
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "yeouido",
+    "count": [
+      7378,
+      7378
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  }
+]
+
+## 100k A vs C
+[
+  {
+    "origin": "gangnam",
+    "count": [
+      8959,
+      8959
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 1,
+    "otherFieldDiff": 0,
+    "identicalBody": false
+  },
+  {
+    "origin": "guro-digital",
+    "count": [
+      5893,
+      5893
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "hongdae",
+    "count": [
+      6278,
+      6278
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 1,
+    "otherFieldDiff": 0,
+    "identicalBody": false
+  },
+  {
+    "origin": "jamsil",
+    "count": [
+      6570,
+      6570
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "magoknaru",
+    "count": [
+      4098,
+      4098
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 1,
+    "otherFieldDiff": 0,
+    "identicalBody": false
+  },
+  {
+    "origin": "nowon",
+    "count": [
+      4289,
+      4289
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "seoul-station",
+    "count": [
+      7417,
+      7417
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 0,
+    "otherFieldDiff": 0,
+    "identicalBody": true
+  },
+  {
+    "origin": "yeouido",
+    "count": [
+      7378,
+      7378
+    ],
+    "sameSet": true,
+    "sameOrder": true,
+    "distanceKmDiff": 1,
+    "otherFieldDiff": 0,
+    "identicalBody": false
+  }
+]

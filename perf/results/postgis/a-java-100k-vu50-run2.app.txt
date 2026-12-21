@@ -1,0 +1,6 @@
+window: 2026-12-21T13:47:39-05:00 ~ 2026-12-21T13:49:14-05:00
+error_lines: 0
+oom_lines: 0
+exceptions:
+  30 org.springframework.http.converter.HttpMessageNotWritableException:
+  30 java.io.IOException:
