@@ -269,9 +269,24 @@ perf/tools/db_network_bytes.sh
 ```
 
 - 전원 어댑터를 연결하고 저전력 모드가 아닌지(`pmset -g`의 powermode) 확인한 뒤 측정한다. 측정 중 노트북을 덮으면 잠자기로 측정값이 오염된다.
-- 인덱스만 따로 끄고 켜기: `perf/sql/location-index-drop.sql`, `perf/sql/location-index-create.sql`
-- 한 조합만 다시 재기: `perf/run-nearby.sh <라벨> <VU> [반복=3] [결과 디렉터리]`
 - `perf/run-nearby.sh`가 회차마다 남기는 파일: `{라벨}.json`(k6 요약), `.gc.json`(GC 정지 요약), `.app.txt`(앱 ERROR/OOM 줄 수), `.stats.txt`(컨테이너 CPU/메모리)
+
+### 측정 도구 목록
+
+`docker compose exec -T db psql -U heavyorder -d heavyorder`는 아래 표에서 `psql`로 줄여 적는다. 모두 저장소 루트에서 실행한다.
+
+| 파일 | 무엇을 하나 / 재나 | 실행 |
+|---|---|---|
+| `perf/data/seed-repair-shops.sql` | 성능 측정용 가짜 정비소 `count`건과 로그인용 기사 계정을 시드 고정으로 적재한다 (이전 측정 데이터는 지우고 다시 넣음) | `psql -v count=10000 < perf/data/seed-repair-shops.sql` |
+| `perf/k6/nearby-repair-shops.js` | 근처 정비소 검색 부하를 걸고 측정 구간의 p50/p95/p99, RPS, 실패율, 응답 건수, 요청당 수신 바이트를 잰다 | `k6 run -e VUS=50 -e RADIUS_KM=5 -e WARMUP=30s -e DURATION=60s perf/k6/nearby-repair-shops.js` |
+| `perf/run-nearby.sh` | 앱 컨테이너를 재시작한 뒤 k6를 N회 돌리고 회차별 k6 요약, GC 정지, 앱 에러, 컨테이너 CPU/메모리를 남긴다 | `perf/run-nearby.sh <라벨> <VU> [반복=3] [결과 디렉터리]` |
+| `perf/run-compare.sh` | 새 DB에서 A → B → C 세 방식을 같은 순서와 캐시 조건으로 VU 10/50 × 3회씩 재고, 방식마다 응답을 저장한다 | `JAR_A=<기존 jar> JAR_CURRENT=<현재 jar> perf/run-compare.sh 10k 10000` |
+| `perf/sql/location-index-drop.sql` | `members.location` GiST 인덱스를 지운다 ("인덱스 없음" 측정용) | `psql < perf/sql/location-index-drop.sql` |
+| `perf/sql/location-index-create.sql` | 같은 GiST 인덱스를 다시 만든다 (V3 마이그레이션과 같은 정의) | `psql < perf/sql/location-index-create.sql` |
+| `perf/sql/result-size.sql` | 요청 1번당 DB → 앱 쿼리 결과 크기를 잰다 (각 방식의 실제 SQL 결과 행의 `pg_column_size` 합, B/C는 서울 8개 좌표) | `psql < perf/sql/result-size.sql` |
+| `perf/tools/db_network_bytes.sh` | 요청 1번 동안 DB 컨테이너가 네트워크로 보낸 바이트를 서울 8개 좌표로 잰다 (측정용 앱이 떠 있고 부하가 없을 때) | `perf/tools/db_network_bytes.sh` |
+| `perf/tools/gc_summary.py` | GC 로그에서 지정한 시간 구간의 GC 정지 횟수/시간/비율, Full GC 횟수를 집계한다 (`run-nearby.sh`가 호출) | `python3 perf/tools/gc_summary.py perf/logs/gc.log <시작 ISO 시각> <끝 ISO 시각>` |
+| `perf/tools/compare_responses.py` | 두 방식의 저장된 응답을 좌표별로 비교해 정비소 집합, 순서, `distanceKm`, 본문 일치 여부를 출력한다 | `python3 perf/tools/compare_responses.py perf/logs/responses/100k A C` |
 
 ## 11. 한계
 
