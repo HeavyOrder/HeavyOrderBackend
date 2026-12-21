@@ -1,6 +1,5 @@
 package kr.co.heavyorder.api.domain.member;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import kr.co.heavyorder.api.domain.common.BaseTimeEntity;
@@ -46,8 +45,6 @@ public class Member extends BaseTimeEntity {
     private Double longitude;
 
     // 반경 검색용 위치. latitude/longitude와 항상 같은 값을 가지며 GeoPoints로만 만든다.
-    // 로그인/회원가입 응답이 엔티티를 그대로 직렬화하므로 JSON에서는 제외한다.
-    @JsonIgnore
     @Column(columnDefinition = "geography(Point, 4326)")
     private Point location;
 
