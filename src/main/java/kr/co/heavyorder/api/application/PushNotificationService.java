@@ -11,7 +11,6 @@ import kr.co.heavyorder.api.domain.member.Member;
 import kr.co.heavyorder.api.domain.reservation.Reservation;
 import kr.co.heavyorder.api.web.dto.PushNotificationDTO;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Profile;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,7 +18,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-@Profile("!test")
 @RequiredArgsConstructor
 public class PushNotificationService {
 
