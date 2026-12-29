@@ -50,7 +50,7 @@ public class ReservationService {
         reservationRepository.save(rs);
 
         // 공업사에게 새 예약 알림 (PushNotificationService가 이벤트 리스닝)
-        publisher.publishEvent(new ReservationCreatedEvent(rs));
+        publisher.publishEvent(new ReservationCreatedEvent(rs.getId()));
 
         return rs.getId();
     }
