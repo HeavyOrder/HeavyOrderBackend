@@ -10,6 +10,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
     @EntityGraph(attributePaths = {"driver", "repairShop"})
@@ -44,4 +45,12 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
             @Param("brand") ExcavatorBrand brand,
             @Param("status") ReservationStatus status
     );
+
+    // 예약 생성 푸시 대상(공업사 ID, 기사 전화번호)을 DTO로 한 번에 조회한다
+    @Query("""
+            SELECT new kr.co.heavyorder.api.infra.repository.ReservationPushTarget(r.repairShop.id, d.phoneNumber)
+            FROM Reservation r JOIN r.driver d
+            WHERE r.id = :reservationId
+            """)
+    Optional<ReservationPushTarget> findPushTargetById(@Param("reservationId") Long reservationId);
 }
